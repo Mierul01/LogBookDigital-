@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="../images/ukm-crest.png">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
-    <link rel="preload" as="style" href="../build/assets/app-CGK7XzAJ.css" /><link rel="modulepreload" as="script" href="../build/assets/app-In7KJ8eD.js" /><link rel="stylesheet" href="../build/assets/app-CGK7XzAJ.css" /><script type="module" src="../build/assets/app-In7KJ8eD.js"></script><link rel="stylesheet" href="../demo.css"><script src="../demo.js" defer></script>
+    <link rel="preload" as="style" href="../build/assets/app-DFf6JCBl.css" /><link rel="modulepreload" as="script" href="../build/assets/app-BmllUVag.js" /><link rel="stylesheet" href="../build/assets/app-DFf6JCBl.css" /><script type="module" src="../build/assets/app-BmllUVag.js"></script><link rel="stylesheet" href="../demo.css"><script src="../demo.js" defer></script>
 </head>
 <body class="app-bg h-full font-sans text-zinc-900 antialiased">
 
@@ -462,6 +462,29 @@
         </div>
     </footer>
 </div>
+<div class="demo-bar" data-demo-bar>
+        <button type="button" class="demo-bar-toggle" aria-expanded="true" aria-controls="demo-bar-body" data-demo-bar-toggle title="Show the demo bar">
+            Demo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="demo-bar-body" id="demo-bar-body">
+            <span class="demo-bar-note">Sample data. View as</span>
+            <nav class="demo-bar-roles" aria-label="Demo accounts">
+                                    <form method="POST" action="#" data-demo-enter="student">
+                                                <button type="submit"  aria-current="true" >Student</button>
+                    </form>
+                                    <form method="POST" action="#" data-demo-enter="supervisor">
+                                                <button type="submit" >Supervisor</button>
+                    </form>
+                                    <form method="POST" action="#" data-demo-enter="coordinator">
+                                                <button type="submit" >KP</button>
+                    </form>
+                            </nav>
+            <button type="button" class="demo-bar-hide" data-demo-bar-toggle aria-label="Hide the demo bar" title="Hide">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </div>
+    </div>
 <div data-page-loader class="page-loader" role="status" aria-live="polite" hidden>
     <div class="page-loader-card">
         <img src="../images/ukm-crest.png" alt="" width="56" height="56" class="page-loader-crest">
