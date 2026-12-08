@@ -64,7 +64,7 @@ class DemoExportTest extends TestCase
         foreach ($pages as $role => [$user, $map]) {
             @mkdir("{$this->out}/{$role}", 0777, true);
             foreach ($map as $url => $name) {
-                $html = $this->actingAs($user)->get($url)->assertOk()->getContent();
+                $html = $this->actingAs($user)->withSession(['demo_bar' => true])->get($url)->assertOk()->getContent();
                 file_put_contents("{$this->out}/{$role}/{$name}.html", $this->rewrite($html, $role));
             }
         }
