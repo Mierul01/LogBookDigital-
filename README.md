@@ -2,7 +2,7 @@
 
 A weekly project logbook for UKM students and their supervisors, built with **Laravel 12**, Blade, and Tailwind CSS 4.
 
-**Live demo:** https://mierul01.github.io/LogBookDigital-/ (sample data, switch between the student, supervisor and Ketua Program views; saving is turned off)
+**Live demo:** https://logbook-ukm.onrender.com (sample data, press **View demo** and switch between the student, supervisor and Ketua Program views; saving is turned off. The free server sleeps when nobody visits, so the first visit can take up to a minute.)
 
 ![Student dashboard](docs/images/dashboard.png)
 
@@ -95,7 +95,7 @@ php artisan test
 
 The live site runs the Laravel app itself in **demo mode** (`DEMO_MODE=true`):
 
-- the landing page has a **View demo** button, and a demo bar on every page switches between the student, supervisor and Ketua Program (KP) accounts;
+- the landing page has a **View demo** button, and after **View demo** a demo bar on every page switches between the student, supervisor and Ketua Program (KP) accounts;
 - the login page lists the sample accounts (password `password`);
 - account, semester and password changes and file uploads are turned off, everything else works (writing, signing, approving, sending back);
 - the sample data (`DemoSeeder`) is rebuilt every time the server starts.
@@ -104,7 +104,7 @@ It is packaged with the `Dockerfile` and deployed on [Render](https://render.com
 
 1. Sign in to Render with GitHub and choose **New > Blueprint**.
 2. Pick this repository. Render reads `render.yaml` and builds the `Dockerfile`.
-3. When the build finishes, the site is at `https://logbook-ukm.onrender.com` (or the name Render gives it).
+3. When the build finishes, the site is at https://logbook-ukm.onrender.com.
 
 The free plan sleeps after 15 minutes without visitors, so the first visit after that takes about a minute to wake up, and the sample data is reset.
 
