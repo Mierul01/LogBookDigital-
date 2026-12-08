@@ -23,6 +23,8 @@ class DemoController extends Controller
         $request->session()->invalidate();
         Auth::login($user);
         $request->session()->regenerate();
+        // Only visitors who came in through View demo get the demo bar; signing in on the login page does not show it.
+        $request->session()->put('demo_bar', true);
 
         return redirect()->route('dashboard');
     }

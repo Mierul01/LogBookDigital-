@@ -41,6 +41,19 @@ class DemoModeTest extends TestCase
         $this->post('/demo/admin')->assertNotFound();
     }
 
+    public function test_the_demo_bar_shows_after_view_demo_but_not_after_a_normal_login(): void
+    {
+        config(['logbook.demo' => true]);
+        $this->seed();
+
+        $this->post('/login', ['username' => 'A192910', 'password' => 'password']);
+        $this->get('/dashboard')->assertOk()->assertDontSee('data-demo-bar', false);
+
+        $this->post('/logout');
+        $this->post('/demo/student');
+        $this->get('/dashboard')->assertOk()->assertSee('data-demo-bar', false);
+    }
+
     public function test_demo_mode_blocks_account_changes_and_uploads(): void
     {
         config(['logbook.demo' => true]);

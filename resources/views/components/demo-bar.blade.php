@@ -1,5 +1,5 @@
-{{-- Live demo only: switch between the sample accounts. Folds into a small tab so the whole page can be seen. --}}
-@if (config('logbook.demo'))
+{{-- Live demo only, for visitors who came in through View demo: switch between the sample accounts. Folds into a small tab so the whole page can be seen. --}}
+@if (config('logbook.demo') && session('demo_bar'))
     @php($current = auth()->user()?->role)
     <div class="demo-bar" data-demo-bar>
         <button type="button" class="demo-bar-toggle" aria-expanded="true" aria-controls="demo-bar-body" data-demo-bar-toggle title="Show the demo bar">
