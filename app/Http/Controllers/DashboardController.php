@@ -92,7 +92,7 @@ class DashboardController extends Controller
                 'revision' => $perWeek(Logbook::STATUS_REVISION),
             ],
             'recent' => $scope()->with('student')->latest('updated_at')->latest('id')->take(5)->get(),
-            'activities' => $user->notifications()->latest()->take(5)->get(),
+            'activities' => $user->notifications()->latest()->take(8)->get(),
             // Student: entries keyed by week number for the timeline.
             'timeline' => $user->isStudent() ? $user->logbooks()->inSemester($semester)->get(['id', 'week_no', 'status'])->keyBy('week_no') : collect(),
             'semester' => $semester,

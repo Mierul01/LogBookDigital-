@@ -178,8 +178,8 @@
             </section>
         </div>
 
-        {{-- Right column --}}
-        <div class="space-y-3.5">
+        {{-- Right column: as tall as the left column; Recent activity takes the spare height --}}
+        <div class="flex flex-col gap-3.5">
             @if ($isSupervisor)
                 {{-- Top students --}}
                 <section class="dash-card" data-reveal>
@@ -273,11 +273,11 @@
             @endif
 
             {{-- Recent activity (from notifications) --}}
-            <section class="dash-card" data-reveal>
+            <section class="dash-card flex min-h-56 flex-1 flex-col" data-reveal>
                 <div class="dash-head">
                     <h3 class="dash-title"><span class="dash-icon bg-brand-50 text-brand-600"><x-icon name="bell" class="h-4 w-4" /></span> {{ __('Recent activity') }}</h3>
                 </div>
-                <ul class="divide-y divide-zinc-100 px-4 pb-2">
+                <ul class="flex flex-1 flex-col divide-y divide-zinc-100 px-4 pb-2">
                     @forelse ($activities as $note)
                         @php
                             [$noteIcon, $noteTone] = match ($note->data['kind'] ?? '') {
@@ -297,7 +297,11 @@
                             </a>
                         </li>
                     @empty
-                        <li class="py-8 text-center text-sm text-zinc-500">{{ __('No activity yet. Submissions and reviews will show up here.') }}</li>
+                        <li class="flex flex-1 flex-col items-center justify-center gap-2 py-8 text-center">
+                            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-600"><x-icon name="bell" class="h-5 w-5" /></span>
+                            <span class="text-sm font-medium text-zinc-700">{{ __('No activity yet') }}</span>
+                            <span class="max-w-56 text-xs text-zinc-500">{{ $isSupervisor ? __('New and resent entries from your students will show up here.') : __('Approvals and entries sent back by your supervisor will show up here.') }}</span>
+                        </li>
                     @endforelse
                 </ul>
             </section>
