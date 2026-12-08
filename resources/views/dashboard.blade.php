@@ -43,7 +43,7 @@
     $donutTotal = max(1, array_sum(array_column($donut, 1)));
 @endphp
 
-<x-layouts.app title="{{ __('Dashboard') }}" :subtitle="$isSupervisor ? 'Overview of your supervised students' : 'Your final year project logbook at a glance'">
+<x-layouts.app title="{{ __('Dashboard') }}" :subtitle="$user->isCoordinator() ? 'Overview of every FYP student in the faculty' : ($isSupervisor ? 'Overview of your supervised students' : 'Your final year project logbook at a glance')">
     @if ($user->isStudent() && $stats['next_week'])
         <x-slot:actions>
             <a href="{{ route('logbooks.create') }}" class="btn btn-primary"><x-icon name="plus" class="h-4 w-4" /> <span class="hidden sm:inline">{{ __('New entry') }}</span></a>
