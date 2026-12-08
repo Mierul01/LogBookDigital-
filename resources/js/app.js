@@ -143,7 +143,7 @@ document.addEventListener('keydown', (event) => {
 document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
     button.addEventListener('click', () => {
         const dark = document.documentElement.classList.toggle('theme-dark');
-        document.cookie = `theme=${dark ? 'dark' : 'light'}; path=/; max-age=31536000; SameSite=Lax`;
+        document.cookie = `color_mode=${dark ? 'dark' : 'light'}; path=/; max-age=31536000; SameSite=Lax`;
     });
 });
 
@@ -186,7 +186,7 @@ const fillBar = (el) => {
 // [data-reveal-group] get a small staggered delay.
 document.querySelectorAll('[data-reveal-group]').forEach((group) => {
     group.querySelectorAll(':scope > [data-reveal]').forEach((el, i) => {
-        el.style.setProperty('--reveal-delay', `${i * 70}ms`);
+        el.style.setProperty('--reveal-delay', `${i * 50}ms`);
     });
 });
 

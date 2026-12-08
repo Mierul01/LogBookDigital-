@@ -21,13 +21,13 @@
 
     $tiles = $isSupervisor
         ? [
-            ['Students', $stats['students'], 'users', 'from-sky-400 to-sky-600', '#38bdf8', $cumulative($series['submitted']), ($user->isCoordinator() ? 'In the whole faculty' : 'Under your supervision'), $studentsUrl],
+            ['Students', $stats['students'], 'users', 'from-brand-500 to-brand-700', '#2f66b5', $cumulative($series['submitted']), ($user->isCoordinator() ? 'In the whole faculty' : 'Under your supervision'), $studentsUrl],
             ['Total entries', $stats['total'], 'document', 'from-brand-400 to-brand-600', '#5583c9', $cumulative($series['submitted']), __('+:count in the last 7 days', ['count' => $stats['this_week']]), route('logbooks.index')],
             ['Approved', $stats['reviewed'], 'shield', 'from-emerald-400 to-emerald-600', '#34d399', $cumulative($series['approved']), __(':rate% of all entries', ['rate' => $stats['approval_rate']]), route('logbooks.index', ['status' => 'approved'])],
             ['Awaiting review', $stats['pending'], 'clock', 'from-amber-300 to-amber-500', '#f5b41a', $series['pending'], $stats['pending'] ? ($user->isCoordinator() ? 'With the supervisors' : 'Needs your signature') : 'All caught up', route('logbooks.index', ['status' => 'pending'])],
         ]
         : [
-            ['Weeks logged', $stats['total'].'/'.$stats['weeks'], 'calendar', 'from-sky-400 to-sky-600', '#38bdf8', $cumulative($series['submitted']), $stats['next_week'] ? __('Week :week is next', ['week' => $stats['next_week']]) : 'Every week is logged', $stats['next_week'] ? route('logbooks.create') : route('logbooks.index')],
+            ['Weeks logged', $stats['total'].'/'.$stats['weeks'], 'calendar', 'from-brand-500 to-brand-700', '#2f66b5', $cumulative($series['submitted']), $stats['next_week'] ? __('Week :week is next', ['week' => $stats['next_week']]) : 'Every week is logged', $stats['next_week'] ? route('logbooks.create') : route('logbooks.index')],
             ['Approved', $stats['reviewed'], 'shield', 'from-emerald-400 to-emerald-600', '#34d399', $cumulative($series['approved']), 'Signed by your supervisor', route('logbooks.index', ['status' => 'approved'])],
             ['Awaiting review', $stats['pending'], 'clock', 'from-amber-300 to-amber-500', '#f5b41a', $series['pending'], 'With your supervisor', route('logbooks.index', ['status' => 'pending'])],
             ['Needs fixing', $stats['revision'], 'pencil', 'from-orange-400 to-orange-600', '#fb923c', $series['revision'], $stats['revision'] ? 'Read the comment and resend' : 'Nothing to fix', route('logbooks.index', ['status' => 'revision'])],
@@ -53,63 +53,62 @@
     <div class="grid gap-3.5 xl:grid-cols-[minmax(0,1fr)_330px]">
         {{-- Left: banner, tiles, chart --}}
         <div class="min-w-0 space-y-3.5">
-            {{-- Welcome banner --}}
-            <section class="relative animate-fade-up overflow-hidden rounded-2xl bg-gradient-to-r from-brand-800 via-brand-600 to-brand-500 px-5 py-5 ring-1 ring-white/10 sm:px-7">
-                <div class="bg-grid absolute inset-0 opacity-60 [mask-image:linear-gradient(to_left,black,transparent_70%)]"></div>
-                <div class="absolute -top-20 right-24 h-56 w-56 rounded-full bg-ukm-gold/25 blur-3xl"></div>
+            {{-- Welcome: where the user is in the semester, and the one next step. --}}
+            @php
+                $weekNow = $semester?->currentWeek() ?? 0;
+                [$actionLabel, $actionUrl] = match (true) {
+                    $user->isSupervisor() && $stats['pending'] > 0 => [__('Review pending entries'), route('logbooks.index', ['status' => 'pending'])],
+                    $user->isCoordinator() => [__('Open reports'), route('reports.index')],
+                    ! $isSupervisor && $stats['revision'] > 0 => [__('Fix sent-back entries'), route('logbooks.index', ['status' => 'revision'])],
+                    ! $isSupervisor && (bool) $stats['next_week'] => [__('Write week :week', ['week' => $stats['next_week']]), route('logbooks.create')],
+                    default => [null, null],
+                };
+            @endphp
+            <section class="card animate-fade-up flex flex-wrap items-center gap-4 px-5 py-4 sm:flex-nowrap sm:px-6">
+                @if ($semester)
+                    <div class="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-brand-600 leading-none text-white" title="{{ $semester->name }}">
+                        <span class="text-[10px] font-semibold tracking-wide uppercase opacity-80">{{ __('Week') }}</span>
+                        <span class="mt-1 text-2xl font-bold">{{ $weekNow ?: '–' }}</span>
+                        <span class="mt-0.5 text-[10px] opacity-80">{{ __('of :count', ['count' => App\Models\Logbook::MAX_WEEKS]) }}</span>
+                    </div>
+                @endif
 
-                <div class="relative flex items-center justify-between gap-6">
-                    <div class="min-w-0">
-                        <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">{{ $greeting }}, <span class="text-ukm-gold">{{ $firstName }}</span> 👋</h2>
-                        <p class="mt-1 text-sm text-slate-200">
-                            {{-- Whole sentences (with :count) so they translate cleanly. --}}
-                            @if ($isSupervisor)
-                                @if ($stats['pending'])
-                                    {{ trans_choice($user->isCoordinator()
-                                        ? '{1} There is :count entry waiting for supervisors to review.|[2,*] There are :count entries waiting for supervisors to review.'
-                                        : '{1} You have :count entry waiting for your review and signature.|[2,*] You have :count entries waiting for your review and signature.', $stats['pending']) }}
-                                @else
-                                    {{ __('You\'re all caught up. Every submitted entry has been reviewed.') }}
-                                @endif
-                            @elseif ($stats['revision'])
-                                {{ trans_choice('{1} Your supervisor sent back :count entry. Fix it and send it again.|[2,*] Your supervisor sent back :count entries. Fix them and send them again.', $stats['revision']) }}
-                            @elseif ($stats['next_week'])
-                                {{ __('Keep the momentum going. Week :week is next on your logbook.', ['week' => $stats['next_week']]) }}
+                <div class="min-w-0 flex-1">
+                    <h2 class="text-xl font-bold tracking-tight text-zinc-900">{{ $greeting }}, <span class="text-brand-700">{{ $firstName }}</span></h2>
+                    <p class="mt-0.5 text-sm text-zinc-600">
+                        @if ($isSupervisor)
+                            @if ($stats['pending'])
+                                {{ trans_choice($user->isCoordinator()
+                                    ? '{1} There is :count entry waiting for supervisors to review.|[2,*] There are :count entries waiting for supervisors to review.'
+                                    : '{1} You have :count entry waiting for your review and signature.|[2,*] You have :count entries waiting for your review and signature.', $stats['pending']) }}
                             @else
-                                {{ __('Every week is logged. Great work this semester!') }}
+                                {{ __('You\'re all caught up. Every submitted entry has been reviewed.') }}
                             @endif
-                        </p>
-                        <div class="mt-3.5 flex flex-wrap items-center gap-2">
-                            <span class="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1 text-xs font-medium text-white ring-1 ring-white/15">
-                                <x-icon name="calendar" class="h-3.5 w-3.5" /> {{ $semester ? $semester->name.' · '.($semester->currentWeek() ? __('Week').' '.$semester->currentWeek() : __('not started')) : now()->translatedFormat('j M Y') }}
-                            </span>
-                            @if ($user->isStudent())
-                                @if ($project)
-                                    <span class="inline-flex max-w-xs items-center gap-1.5 truncate rounded-lg bg-white/10 px-2.5 py-1 text-xs font-medium text-white ring-1 ring-white/15" title="{{ $project->title }}">{{ $project->stageLabel() }} · {{ $project->title }}</span>
-                                @elseif ($semester)
-                                    <a href="{{ route('profile') }}" class="keep-light inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-brand-800 transition hover:bg-brand-50">{{ __('Add your project title') }} <x-icon name="chevron-right" class="h-3.5 w-3.5" /></a>
-                                @endif
+                        @elseif ($stats['revision'])
+                            {{ trans_choice('{1} Your supervisor sent back :count entry. Fix it and send it again.|[2,*] Your supervisor sent back :count entries. Fix them and send them again.', $stats['revision']) }}
+                        @elseif ($stats['next_week'])
+                            {{ __('Keep the momentum going. Week :week is next on your logbook.', ['week' => $stats['next_week']]) }}
+                        @else
+                            {{ __('Every week is logged. Great work this semester!') }}
+                        @endif
+                    </p>
+                    <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500">
+                        <span class="inline-flex items-center gap-1"><x-icon name="calendar" class="h-3.5 w-3.5" /> {{ $semester?->name ?? __('No semester open yet') }}</span>
+                        @if ($user->isStudent())
+                            @if ($project)
+                                <span class="inline-flex min-w-0 items-center gap-1" title="{{ $project->title }}"><x-icon name="academic-cap" class="h-3.5 w-3.5 shrink-0" /> <span class="truncate">{{ $project->stageLabel() }} · {{ $project->title }}</span></span>
+                            @elseif ($semester)
+                                <a href="{{ route('profile') }}" class="inline-flex items-center gap-1 font-semibold text-brand-600 hover:text-brand-700"><x-icon name="academic-cap" class="h-3.5 w-3.5" /> {{ __('Add your project title') }}</a>
                             @endif
-                            <span class="inline-flex items-center gap-1.5 rounded-lg bg-ukm-gold/20 px-2.5 py-1 text-xs font-semibold text-ukm-gold ring-1 ring-ukm-gold/30">
-                                <x-icon name="sparkles" class="h-3.5 w-3.5" /> {{ __($isSupervisor ? ($user->isCoordinator() ? 'Coordinator workspace' : 'Supervisor workspace') : 'Final Year Project') }}
-                            </span>
-                            @if ($isSupervisor && $stats['pending'])
-                                <a href="{{ route('logbooks.index', ['status' => 'pending']) }}" class="keep-light inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-brand-800 transition hover:bg-brand-50">{{ __('Review now') }} <x-icon name="chevron-right" class="h-3.5 w-3.5" /></a>
-                            @elseif (! $isSupervisor && $stats['next_week'])
-                                <a href="{{ route('logbooks.create') }}" class="keep-light inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-brand-800 transition hover:bg-brand-50">Write week {{ $stats['next_week'] }} <x-icon name="chevron-right" class="h-3.5 w-3.5" /></a>
-                            @endif
-                        </div>
-                    </div>
-
-                    <div class="hidden shrink-0 items-center gap-6 md:flex">
-                        <p class="max-w-44 text-sm leading-snug text-slate-200 italic">{{ __('“Small steps every week lead to a finished project.”') }}</p>
-                        <div class="relative">
-                            <span class="flex h-20 w-20 animate-float items-center justify-center rounded-3xl bg-gradient-to-br from-white/25 to-white/5 ring-1 ring-white/25 backdrop-blur">
-                                <x-icon name="book" class="h-10 w-10 text-white" />
-                            </span>
-                        </div>
-                    </div>
+                        @else
+                            <span class="inline-flex items-center gap-1"><x-icon name="users" class="h-3.5 w-3.5" /> {{ trans_choice('{1} :count student|[0,*] :count students', $stats['students'] ?? 0) }}</span>
+                        @endif
+                    </p>
                 </div>
+
+                @if ($actionLabel)
+                    <a href="{{ $actionUrl }}" class="btn btn-primary w-full shrink-0 sm:w-auto">{{ $actionLabel }}</a>
+                @endif
             </section>
 
             @if (! $isSupervisor && $overdueWeeks)
@@ -134,7 +133,7 @@
                             </div>
                         </div>
                         <p class="mt-2 truncate text-xs text-zinc-500">{{ __($hint) }}</p>
-                        <x-sparkline :values="$spark" :color="$color" class="-mx-4 mt-1 h-12 w-[calc(100%+2rem)]" />
+                        <div class="-mx-4 mt-1.5"><x-sparkline :values="$spark" :color="$color" class="block h-11 w-full" /></div>
                     </a>
                 @endforeach
             </div>
@@ -302,6 +301,43 @@
                     @endforelse
                 </ul>
             </section>
+
+            {{-- Upcoming deadlines: the next weeks' due dates, and who has logged them --}}
+            @if ($semester)
+                @php
+                    $firstUpcoming = max(1, min(App\Models\Logbook::MAX_WEEKS, $semester->weeksPastDue() + 1));
+                    $upcoming = range($firstUpcoming, min(App\Models\Logbook::MAX_WEEKS, $firstUpcoming + 3));
+                @endphp
+                <section class="dash-card" data-reveal>
+                    <div class="dash-head">
+                        <h3 class="dash-title"><span class="dash-icon bg-brand-50 text-brand-600"><x-icon name="clock" class="h-4 w-4" /></span> {{ __('Upcoming deadlines') }}</h3>
+                    </div>
+                    <ul class="divide-y divide-zinc-100 px-4 pb-2">
+                        @foreach ($upcoming as $week)
+                            @php
+                                $due = $semester->dueAt($week);
+                                $logged = $isSupervisor ? ($series['submitted'][$week - 1] ?? 0) : (int) $timeline->has($week);
+                            @endphp
+                            <li class="flex items-center gap-3 py-2.5">
+                                <span @class(['flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold',
+                                    'bg-brand-600 text-white' => $week === $weekNow,
+                                    'bg-zinc-100 text-zinc-700' => $week !== $weekNow])>{{ $week }}</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block text-sm font-semibold text-zinc-900">{{ __('Week :week', ['week' => $week]) }}</span>
+                                    <span class="block text-xs text-zinc-500">{{ __('Due :date', ['date' => $due->format('D, j M')]) }}</span>
+                                </span>
+                                @if ($isSupervisor)
+                                    <span class="shrink-0 text-xs font-medium text-zinc-600">{{ $logged }}/{{ $stats['students'] }} {{ __('logged') }}</span>
+                                @elseif ($logged)
+                                    <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">{{ __('Logged') }}</span>
+                                @else
+                                    <span class="shrink-0 text-xs text-zinc-500">{{ $due->isToday() ? __('Due today') : __('in :time', ['time' => now()->diffForHumans($due, ['syntax' => \Carbon\CarbonInterface::DIFF_ABSOLUTE])]) }}</span>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
         </div>
     </div>
 

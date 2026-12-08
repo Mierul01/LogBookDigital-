@@ -46,9 +46,9 @@
 
     --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
-    --animate-fade-up: fade-up 0.6s var(--ease-out-soft) both;
+    --animate-fade-up: fade-up 0.4s var(--ease-out-soft) backwards;
     --animate-fade-in: fade-in 0.4s ease-out both;
-    --animate-scale-in: scale-in 0.5s var(--ease-out-soft) both;
+    --animate-scale-in: scale-in 0.35s var(--ease-out-soft) backwards;
     --animate-float: float 6s ease-in-out infinite;
 
     @keyframes fade-up {
@@ -143,15 +143,15 @@
     }
 
     .nav-section {
-        @apply px-3 pt-4 pb-1.5 text-[10px] font-semibold tracking-[0.12em] text-brand-300/70 uppercase;
+        @apply px-3 pt-4 pb-1.5 text-[11px] font-semibold tracking-wide text-zinc-500 uppercase;
     }
 
     .nav-link {
-        @apply relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-300 transition duration-200 ease-(--ease-out-soft) hover:translate-x-1 hover:bg-white/5 hover:text-white;
+        @apply relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-600 transition duration-200 ease-(--ease-out-soft) hover:bg-brand-50 hover:text-brand-700;
     }
 
     .nav-link.active {
-        @apply bg-white/10 text-white hover:translate-x-0;
+        @apply bg-brand-50 font-semibold text-brand-700;
     }
 
     /* Gold bar on the left edge of the active menu item. */
@@ -175,7 +175,7 @@
     [data-reveal] {
         opacity: 0;
         transform: translateY(18px);
-        transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft);
+        transition: opacity 0.4s var(--ease-out-soft), transform 0.4s var(--ease-out-soft);
         transition-delay: var(--reveal-delay, 0ms);
     }
 
@@ -530,7 +530,21 @@
 @layer components {
     /* Page background and top bar for both themes. */
     .app-bg {
-        @apply bg-zinc-50;
+        background-color: #f3f6fa;
+    }
+
+    .app-sidebar {
+        @apply border-r border-zinc-200 bg-white;
+    }
+
+    .theme-dark .app-sidebar {
+        @apply border-white/[0.07] bg-ink-900;
+    }
+
+    /* Menu text on the dark sidebar */
+    .theme-dark .nav-link:hover,
+    .theme-dark .nav-link.active {
+        color: #dbe6f6;
     }
 
     .theme-dark.app-bg,
@@ -663,6 +677,7 @@
     .theme-dark .text-orange-600 { color: #fb923c; }
     .theme-dark .text-sky-600 { color: #38bdf8; }
     .theme-dark .text-red-600,
+    .theme-dark .text-red-700,
     .theme-dark .hover\:text-red-600:hover { color: #f87171; }
 
     /* Signatures are dark ink on a transparent PNG: keep a light pad behind them. */
