@@ -149,8 +149,6 @@
             <span class="hidden shrink-0 items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-medium text-zinc-600 xl:inline-flex">
                 <x-icon name="calendar" class="h-3.5 w-3.5 text-slate-400" /> {{ now()->translatedFormat('D, j M Y') }}
             </span>
-            <x-locale-switch class="hidden sm:inline-flex" />
-
             {{-- Light / dark switch (resources/js/app.js) --}}
             <button type="button" data-theme-toggle class="icon-btn shrink-0" aria-label="Switch to light or dark mode" title="{{ __('Switch light / dark mode') }}">
                 <x-icon name="sun" class="theme-icon-sun h-5 w-5" />

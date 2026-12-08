@@ -39,7 +39,6 @@
     {{-- Form panel --}}
     <div class="app-bg flex flex-1 flex-col justify-center px-6 py-12 sm:px-12 lg:px-20">
         <div class="mx-auto w-full max-w-sm animate-fade-up">
-            <div class="mb-6 flex justify-end"><x-locale-switch /></div>
             <div class="mb-8 flex items-center gap-3 lg:hidden">
                 <img src="{{ asset('images/ukm.png') }}" alt="UKM" class="h-10 w-10 object-contain">
                 <span class="text-lg font-semibold">{{ __('Digital LogBook') }}<span class="text-ukm-gold">+</span></span>

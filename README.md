@@ -23,7 +23,7 @@ A weekly project logbook for UKM students and their supervisors, built with **La
 - Signed entries are locked, and every entry keeps a full change history (who changed what, and the old text).
 - Notifications in the top bar and by email, a daily reminder on each week's due date, and a Monday summary for supervisors.
 - The **full logbook** shows all 14 weeks with both signatures, ready to print or save as PDF.
-- Forgot password by email, light/dark mode, and an English / Bahasa Melayu switch.
+- Forgot password by email, and a light/dark mode switch.
 
 ## Running it locally
 
