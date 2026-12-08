@@ -735,3 +735,50 @@
         animation: scale-in 0.3s ease backwards;
     }
 }
+
+/* Folded: only the small "Demo" tab stays, so the page underneath is fully visible. */
+.demo-bar-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.demo-bar-toggle svg,
+.demo-bar-hide svg {
+    width: 16px;
+    height: 16px;
+}
+
+.demo-bar-toggle svg {
+    display: none;
+}
+
+.demo-bar.is-collapsed {
+    padding: 4px;
+}
+
+.demo-bar.is-collapsed .demo-bar-toggle svg {
+    display: block;
+}
+
+.demo-bar-hide {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #52525b;
+}
+
+.demo-bar-hide:hover {
+    background: #eef4fb;
+    color: #183f7f;
+}
+
+.demo-bar-hide:focus-visible {
+    outline: 2px solid #f5b41a;
+    outline-offset: 2px;
+}

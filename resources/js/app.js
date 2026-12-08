@@ -265,15 +265,16 @@ if (loader) {
 // Live demo bar: remember whether it is open or folded away.
 const demoBar = document.querySelector('[data-demo-bar]');
 if (demoBar) {
-    const toggle = demoBar.querySelector('[data-demo-bar-toggle]');
+    const toggle = demoBar.querySelector('.demo-bar-toggle');
     const setClosed = (closed) => {
         demoBar.classList.toggle('is-collapsed', closed);
         toggle.setAttribute('aria-expanded', String(!closed));
     };
     try { setClosed(localStorage.getItem('demo-bar') === 'closed'); } catch { /* private mode */ }
-    toggle.addEventListener('click', () => {
+    demoBar.querySelectorAll('[data-demo-bar-toggle]').forEach((button) => button.addEventListener('click', () => {
         const closed = !demoBar.classList.contains('is-collapsed');
         setClosed(closed);
         try { localStorage.setItem('demo-bar', closed ? 'closed' : 'open'); } catch { /* private mode */ }
-    });
+        (closed ? toggle : demoBar.querySelector('.demo-bar-hide')).focus();
+    }));
 }
