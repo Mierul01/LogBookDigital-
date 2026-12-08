@@ -1,12 +1,7 @@
 @props(['title' => 'Dashboard', 'subtitle' => null])
 
-@php
-    // Light/dark choice saved by the top-bar switch; light until the user picks dark.
-    $dark = request()->cookie('color_mode') === 'dark';
-@endphp
-
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['app-bg h-full', 'theme-dark' => $dark])>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="app-bg h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +24,7 @@
     {{-- Subtle brand glow at the top of the sidebar --}}
 
     <a href="{{ route('dashboard') }}" class="group relative flex items-center gap-3 px-5 pt-6 pb-5">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center keep-light rounded-xl bg-white p-1.5 ring-1 ring-zinc-200">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 ring-1 ring-zinc-200">
             <img src="{{ asset('images/ukm.png') }}" alt="UKM" class="h-full w-full object-contain">
         </span>
         <span class="min-w-0 leading-tight">
@@ -148,11 +143,6 @@
             <span class="hidden shrink-0 items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-medium text-zinc-600 xl:inline-flex">
                 <x-icon name="calendar" class="h-3.5 w-3.5 text-slate-400" /> {{ now()->translatedFormat('D, j M Y') }}
             </span>
-            {{-- Light / dark switch (resources/js/app.js) --}}
-            <button type="button" data-theme-toggle class="icon-btn shrink-0" aria-label="Switch to light or dark mode" title="{{ __('Switch light / dark mode') }}">
-                <x-icon name="sun" class="theme-icon-sun h-5 w-5" />
-                <x-icon name="moon" class="theme-icon-moon h-5 w-5" />
-            </button>
 
             {{-- Notifications --}}
             @php

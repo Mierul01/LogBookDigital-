@@ -13,9 +13,6 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // Light/dark choice from the top-bar switch, set by resources/js/app.js.
-        // Light/dark choice from the top-bar switch, set by resources/js/app.js.
-        $middleware->encryptCookies(except: ['color_mode']);
-
         $middleware->alias([
             'role' => EnsureRole::class,
         ]);

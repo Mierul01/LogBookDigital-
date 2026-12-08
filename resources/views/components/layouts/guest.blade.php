@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['app-bg h-full', 'theme-dark' => request()->cookie('color_mode') === 'dark'])>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="app-bg h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@
         <div class="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_bottom_left,black,transparent_70%)]"></div>
         <div class="relative flex h-full flex-col justify-between p-12 text-white xl:p-16">
             <div class="flex animate-fade-in items-center gap-3.5">
-                <span class="flex h-14 w-14 items-center justify-center keep-light rounded-2xl bg-white p-1.5 shadow-xl">
+                <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-1.5 shadow-xl">
                     <img src="{{ asset('images/ukm.png') }}" alt="UKM" class="h-full w-full object-contain">
                 </span>
                 <span class="leading-tight">
