@@ -91,9 +91,30 @@ php artisan test
 - Blade escapes every value it prints, which closes the XSS holes in the old pages.
 - Anyone could self-register as a supervisor before, and that's still true. Students are still added by their supervisor.
 
-## Rebuilding the live demo
+## Live demo (the real Laravel app)
 
-The demo on GitHub Pages is a static export of the app with sample data. After changing the app:
+The live site runs the Laravel app itself in **demo mode** (`DEMO_MODE=true`):
+
+- the landing page has a **View demo** button, and a demo bar on every page switches between the student, supervisor and coordinator accounts;
+- the login page lists the sample accounts (password `password`);
+- account, semester and password changes and file uploads are turned off, everything else works (writing, signing, approving, sending back);
+- the sample data (`DemoSeeder`) is rebuilt every time the server starts.
+
+It is packaged with the `Dockerfile` and deployed on [Render](https://render.com) (free plan):
+
+1. Sign in to Render with GitHub and choose **New > Blueprint**.
+2. Pick this repository. Render reads `render.yaml` and builds the `Dockerfile`.
+3. When the build finishes, the site is at `https://digital-logbook.onrender.com` (or the name Render gives it).
+
+The free plan sleeps after 15 minutes without visitors, so the first visit after that takes about a minute to wake up, and the sample data is reset.
+
+To try the same image locally: `docker build -t logbook-demo .` then `docker run -p 8180:8080 logbook-demo` and open http://127.0.0.1:8180.
+
+Never set `DEMO_MODE=true` on the real faculty server.
+
+### Static copy (GitHub Pages)
+
+An older static copy of the demo is on GitHub Pages. It is exported from the same pages and sample data:
 
 ```bash
 npm run build

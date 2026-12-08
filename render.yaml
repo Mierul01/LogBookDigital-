@@ -1,0 +1,11 @@
+# Render Blueprint for the live demo: one free web service built from the Dockerfile.
+# The app key and the sample data are created when the service starts (docker/start.sh).
+services:
+  - type: web
+    name: digital-logbook
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
