@@ -2,7 +2,7 @@
 # The app key and the sample data are created when the service starts (docker/start.sh).
 services:
   - type: web
-    name: digital-logbook
+    name: logbook-ukm
     runtime: docker
     plan: free
     healthCheckPath: /up

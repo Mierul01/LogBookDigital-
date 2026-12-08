@@ -104,7 +104,7 @@ It is packaged with the `Dockerfile` and deployed on [Render](https://render.com
 
 1. Sign in to Render with GitHub and choose **New > Blueprint**.
 2. Pick this repository. Render reads `render.yaml` and builds the `Dockerfile`.
-3. When the build finishes, the site is at `https://digital-logbook.onrender.com` (or the name Render gives it).
+3. When the build finishes, the site is at `https://logbook-ukm.onrender.com` (or the name Render gives it).
 
 The free plan sleeps after 15 minutes without visitors, so the first visit after that takes about a minute to wake up, and the sample data is reset.
 
