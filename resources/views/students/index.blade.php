@@ -66,9 +66,7 @@
                     @empty
                         <tr>
                             <td colspan="4" class="px-6 py-20 text-center">
-                                <span class="mx-auto flex h-16 w-16 animate-float items-center justify-center rounded-2xl bg-zinc-100">
-                                    <x-icon name="users" class="h-8 w-8 text-zinc-400" />
-                                </span>
+                                <img src="{{ asset('images/ukm-crest.png') }}" alt="" width="56" height="56" class="mx-auto h-14 w-14 object-contain">
                                 <p class="mt-4 font-semibold text-zinc-900">{{ __($search ? 'No matches' : 'No students yet') }}</p>
                                 <p class="mt-1 text-sm text-zinc-500">{{ $search ? 'No students match "'.$search.'".' : 'Register the students you supervise so they can start their logbook.' }}</p>
                                 @unless ($search)

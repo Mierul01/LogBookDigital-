@@ -77,6 +77,7 @@ document.addEventListener('submit', async (event) => {
         }
         form.dataset.confirmed = '1';
         form.querySelectorAll('button[type="submit"]').forEach((b) => { b.disabled = true; });
+        document.dispatchEvent(new Event('page:leaving'));
         form.submit();
     }
 });

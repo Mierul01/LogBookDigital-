@@ -205,7 +205,7 @@
                     </div>
                 @else
                     <div class="px-5 py-8 text-center">
-                        <span class="mx-auto flex h-12 w-12 animate-float items-center justify-center rounded-2xl bg-amber-50">
+                        <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50">
                             <x-icon name="clock" class="h-6 w-6 text-amber-500" />
                         </span>
                         <p class="mt-3 font-semibold">{{ __('Waiting for review') }}</p>

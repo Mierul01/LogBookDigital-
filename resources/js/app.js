@@ -232,3 +232,32 @@ document.querySelectorAll('[data-meeting]').forEach((block) => {
         radio.addEventListener('change', () => details.classList.toggle('hidden', radio.value === 'none'));
     });
 });
+
+// UKM crest loader while the next page loads. Shown only after 200ms, so fast pages don't flash.
+const loader = document.querySelector('[data-page-loader]');
+if (loader) {
+    let timer = null;
+    const show = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => { loader.hidden = false; }, 200);
+    };
+    const hide = () => {
+        clearTimeout(timer);
+        loader.hidden = true;
+    };
+
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href]');
+        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const url = new URL(link.href, location.href);
+        const samePage = url.pathname === location.pathname && url.search === location.search;
+        if (link.target === '_blank' || link.hasAttribute('download') || url.origin !== location.origin || samePage || url.pathname.endsWith('.csv')) return;
+        show();
+    });
+
+    document.addEventListener('submit', (event) => { if (!event.defaultPrevented) show(); });
+    // Forms sent after the confirm popup (alerts.js) use form.submit(), which fires no submit event.
+    document.addEventListener('page:leaving', show);
+    // Back/forward cache: the old page comes back with the loader still visible.
+    window.addEventListener('pageshow', hide);
+}

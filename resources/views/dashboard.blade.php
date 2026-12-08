@@ -298,50 +298,13 @@
                         </li>
                     @empty
                         <li class="flex flex-1 flex-col items-center justify-center gap-2 py-8 text-center">
-                            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-600"><x-icon name="bell" class="h-5 w-5" /></span>
+                            <img src="{{ asset('images/ukm-crest.png') }}" alt="" width="44" height="44" class="h-11 w-11 object-contain opacity-90">
                             <span class="text-sm font-medium text-zinc-700">{{ __('No activity yet') }}</span>
                             <span class="max-w-56 text-xs text-zinc-500">{{ $isSupervisor ? __('New and resent entries from your students will show up here.') : __('Approvals and entries sent back by your supervisor will show up here.') }}</span>
                         </li>
                     @endforelse
                 </ul>
             </section>
-
-            {{-- Upcoming deadlines: the next weeks' due dates, and who has logged them --}}
-            @if ($semester)
-                @php
-                    $firstUpcoming = max(1, min(App\Models\Logbook::MAX_WEEKS, $semester->weeksPastDue() + 1));
-                    $upcoming = range($firstUpcoming, min(App\Models\Logbook::MAX_WEEKS, $firstUpcoming + 3));
-                @endphp
-                <section class="dash-card" data-reveal>
-                    <div class="dash-head">
-                        <h3 class="dash-title"><span class="dash-icon bg-brand-50 text-brand-600"><x-icon name="clock" class="h-4 w-4" /></span> {{ __('Upcoming deadlines') }}</h3>
-                    </div>
-                    <ul class="divide-y divide-zinc-100 px-4 pb-2">
-                        @foreach ($upcoming as $week)
-                            @php
-                                $due = $semester->dueAt($week);
-                                $logged = $isSupervisor ? ($series['submitted'][$week - 1] ?? 0) : (int) $timeline->has($week);
-                            @endphp
-                            <li class="flex items-center gap-3 py-2.5">
-                                <span @class(['flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold',
-                                    'bg-brand-600 text-white' => $week === $weekNow,
-                                    'bg-zinc-100 text-zinc-700' => $week !== $weekNow])>{{ $week }}</span>
-                                <span class="min-w-0 flex-1">
-                                    <span class="block text-sm font-semibold text-zinc-900">{{ __('Week :week', ['week' => $week]) }}</span>
-                                    <span class="block text-xs text-zinc-500">{{ __('Due :date', ['date' => $due->format('D, j M')]) }}</span>
-                                </span>
-                                @if ($isSupervisor)
-                                    <span class="shrink-0 text-xs font-medium text-zinc-600">{{ $logged }}/{{ $stats['students'] }} {{ __('logged') }}</span>
-                                @elseif ($logged)
-                                    <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">{{ __('Logged') }}</span>
-                                @else
-                                    <span class="shrink-0 text-xs text-zinc-500">{{ $due->isToday() ? __('Due today') : __('in :time', ['time' => now()->diffForHumans($due, ['syntax' => \Carbon\CarbonInterface::DIFF_ABSOLUTE])]) }}</span>
-                                @endif
-                            </li>
-                        @endforeach
-                    </ul>
-                </section>
-            @endif
         </div>
     </div>
 

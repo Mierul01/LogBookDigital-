@@ -6,7 +6,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ __($title) }} · {{ config('app.name') }}</title>
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
+    <link rel="icon" type="image/png" href="{{ asset('images/ukm-crest.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/ukm-crest.png') }}">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -25,7 +27,7 @@
 
     <a href="{{ route('dashboard') }}" class="group relative flex items-center gap-3 px-5 pt-6 pb-5">
         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 ring-1 ring-zinc-200">
-            <img src="{{ asset('images/ukm.png') }}" alt="UKM" class="h-full w-full object-contain">
+            <img src="{{ asset('images/ukm-crest.png') }}" alt="UKM crest" width="32" height="32" class="h-full w-full object-contain">
         </span>
         <span class="min-w-0 leading-tight">
             <span class="block text-[14px] font-bold tracking-tight text-zinc-900">{{ __('Digital LogBook') }}<span class="text-ukm-gold">+</span></span>
@@ -146,22 +148,19 @@
             </button>
 
             <div class="min-w-0 flex-1 animate-fade-in">
-                <nav aria-label="Breadcrumb" class="flex items-center gap-1 text-[11px] font-medium text-zinc-400">
+                <nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-1.5 text-sm font-medium text-zinc-500">
                     <a href="{{ route('dashboard') }}" class="inline-flex items-center gap-1 transition hover:text-brand-600">
-                        <x-icon name="home" class="h-3.5 w-3.5" /> {{ __('Home') }}
+                        <x-icon name="home" class="h-4 w-4" /> {{ __('Home') }}
                     </a>
                     @if ($section)
-                        <x-icon name="chevron-right" class="h-3 w-3" />
+                        <x-icon name="chevron-right" class="h-3.5 w-3.5 shrink-0 text-zinc-400" />
                         <a href="{{ $section[1] }}" class="truncate transition hover:text-brand-600">{{ __($section[0]) }}</a>
                     @endif
-                </nav>
-                <div class="flex min-w-0 items-baseline gap-2.5">
-                    <h1 class="shrink-0 truncate text-lg leading-tight font-bold tracking-tight text-zinc-900">{{ __($title) }}</h1>
-                    @if ($subtitle)
-                        <span class="hidden h-1 w-1 shrink-0 translate-y-[-3px] rounded-full bg-zinc-300 lg:block"></span>
-                        <p class="hidden truncate text-sm text-zinc-500 lg:block">{{ __($subtitle) }}</p>
+                    @if (! $section || __($section[0]) !== __($title))
+                        <x-icon name="chevron-right" class="h-3.5 w-3.5 shrink-0 text-zinc-400" />
+                        <span class="truncate text-zinc-800" aria-current="page">{{ __($title) }}</span>
                     @endif
-                </div>
+                </nav>
             </div>
 
             {{-- Search across logbook entries. Ctrl+K focuses it (resources/js/app.js). --}}
@@ -228,22 +227,34 @@
                 </div>
             </details>
 
-            @isset($actions)
-                <div class="flex shrink-0 items-center gap-2 [&_.btn]:px-3.5 [&_.btn]:py-2">{{ $actions }}</div>
-            @endisset
         </div>
     </header>
 
     <main class="mx-auto max-w-[1500px] px-4 pt-6 pb-4 sm:px-6 lg:px-7 lg:pt-7">
         <x-flash />
+
+        {{-- Page heading: title on the left, the page's buttons on the right --}}
+        <div class="mb-4 flex animate-fade-up flex-wrap items-end justify-between gap-3">
+            <div class="min-w-0">
+                <h1 class="text-xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-2xl">{{ __($title) }}</h1>
+                @if ($subtitle)
+                    <p class="mt-1 text-sm text-zinc-600">{{ __($subtitle) }}</p>
+                @endif
+            </div>
+            @isset($actions)
+                <div class="flex flex-wrap items-center gap-2">{{ $actions }}</div>
+            @endisset
+        </div>
+
         {{ $slot }}
     </main>
 
     <footer class="mx-auto max-w-[1500px] px-4 pb-3 sm:px-6 lg:px-7">
         <div class="border-t border-zinc-200 pt-3 text-center text-xs text-zinc-500">
-            <p>&copy; {{ date('Y') }} Digital LogBook+ · Universiti Kebangsaan Malaysia</p>
+            <p class="inline-flex items-center gap-2"><img src="{{ asset('images/ukm-crest.png') }}" alt="" width="16" height="16" class="h-4 w-4"> &copy; {{ date('Y') }} Digital LogBook+ · Universiti Kebangsaan Malaysia</p>
         </div>
     </footer>
 </div>
+<x-page-loader />
 </body>
 </html>
