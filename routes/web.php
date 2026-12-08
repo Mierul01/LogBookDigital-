@@ -6,14 +6,20 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DemoController;
 use App\Http\Controllers\LogbookController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\StudentController;
+use App\Models\Semester;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/dashboard');
+// Landing page for visitors; signed-in users go straight to their dashboard.
+Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : view('welcome', ['semester' => Semester::current()]))->name('home');
+
+// Live demo only: open a sample account with one click.
+Route::post('demo/{role}', [DemoController::class, 'enter'])->middleware('throttle:30,1')->name('demo.enter');
 
 
 Route::middleware('guest')->group(function () {
@@ -32,7 +38,7 @@ Route::middleware('auth')->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::get('logbooks/report', [LogbookController::class, 'report'])->name('logbooks.report');
-    Route::resource('logbooks', LogbookController::class);
+    Route::resource('logbooks', LogbookController::class)->middleware('demo:files');
     Route::get('logbooks/{logbook}/attachments/{attachment}', [LogbookController::class, 'attachment'])->name('logbooks.attachment');
     Route::put('logbooks/{logbook}/review', [LogbookController::class, 'review'])->name('logbooks.review');
 
@@ -40,8 +46,8 @@ Route::middleware('auth')->group(function () {
     Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
 
     Route::get('profile', [ProfileController::class, 'show'])->name('profile');
-    Route::patch('profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::put('profile/password', [ProfileController::class, 'password'])->name('profile.password');
+    Route::patch('profile', [ProfileController::class, 'update'])->middleware('demo')->name('profile.update');
+    Route::put('profile/password', [ProfileController::class, 'password'])->middleware('demo')->name('profile.password');
     Route::put('profile/project', [ProfileController::class, 'project'])->middleware('role:student')->name('profile.project');
 
     Route::middleware('role:supervisor,coordinator')->group(function () {
@@ -50,12 +56,12 @@ Route::middleware('auth')->group(function () {
         Route::get('reports/supervisors.csv', [ReportController::class, 'exportSupervisors'])->name('reports.supervisors.export');
     });
 
-    Route::middleware('role:supervisor')->group(function () {
+    Route::middleware(['role:supervisor', 'demo'])->group(function () {
         Route::resource('students', StudentController::class)->except('show');
     });
 
     // FYP coordinator: every account in the faculty.
-    Route::middleware('role:coordinator')->prefix('admin')->name('admin.')->group(function () {
+    Route::middleware(['role:coordinator', 'demo'])->prefix('admin')->name('admin.')->group(function () {
         Route::get('users/import', [ImportController::class, 'create'])->name('import.create');
         Route::post('users/import', [ImportController::class, 'store'])->name('import.store');
         Route::get('users/import/template.csv', [ImportController::class, 'template'])->name('import.template');

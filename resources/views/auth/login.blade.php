@@ -24,7 +24,14 @@
         <button type="submit" class="btn btn-primary w-full">{{ __('Log in') }}</button>
     </form>
 
-    <p class="mt-8 text-center text-sm text-zinc-500">
-        {{ __('No account yet? Ask your FYP coordinator to create one for you.') }}
-    </p>
+    @if (config('logbook.demo'))
+        <div class="mt-8 rounded-xl border border-brand-100 bg-brand-50 px-4 py-3 text-sm text-zinc-700">
+            <p class="font-semibold text-brand-800">{{ __('Live demo accounts') }}</p>
+            <p class="mt-1">{{ __('Student') }} <b>A192910</b>, {{ __('supervisor') }} <b>dr.aisyah</b>, {{ __('coordinator') }} <b>coordinator</b>. {{ __('Password') }}: <b>password</b></p>
+        </div>
+    @else
+        <p class="mt-8 text-center text-sm text-zinc-500">
+            {{ __('No account yet? Ask your FYP coordinator to create one for you.') }}
+        </p>
+    @endif
 </x-layouts.guest>

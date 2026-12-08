@@ -255,6 +255,7 @@
         </div>
     </footer>
 </div>
+<x-demo-bar />
 <x-page-loader />
 </body>
 </html>

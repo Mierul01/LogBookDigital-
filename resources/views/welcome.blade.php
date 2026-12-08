@@ -1,3 +1,4 @@
+@php($demo = config('logbook.demo'))
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Digital LogBook+ | Universiti Kebangsaan Malaysia</title>
     <meta name="description" content="Digital LogBook+, the weekly Final Year Project logbook for Universiti Kebangsaan Malaysia students, supervisors and the FYP coordinator.">
-    <link rel="icon" href="favicon.ico" sizes="48x48">
-    <link rel="icon" type="image/png" href="images/ukm-crest.png">
-    <link rel="apple-touch-icon" href="images/ukm-crest.png">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
+    <link rel="icon" type="image/png" href="{{ asset('images/ukm-crest.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/ukm-crest.png') }}">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
     <style>
@@ -68,6 +69,8 @@
             display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px;
             border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; transition: background-color 0.15s, border-color 0.15s, color 0.15s;
         }
+        button.btn { border: 0; cursor: pointer; font-family: inherit; }
+        .actions form { display: contents; }
         .btn-main { background: var(--navy); color: #fff; box-shadow: 0 14px 28px -14px rgba(15, 44, 92, 0.7); }
         .btn-main:hover { background: var(--blue); }
         .btn-main svg { color: var(--gold); }
@@ -243,14 +246,14 @@
 
         <header class="top">
             <div class="wrap">
-                <a class="brand" href="index.html">
-                    <img src="images/ukm-crest.png" alt="Universiti Kebangsaan Malaysia crest" width="48" height="48">
+                <a class="brand" href="{{ route('home') }}">
+                    <img src="{{ asset('images/ukm-crest.png') }}" alt="Universiti Kebangsaan Malaysia crest" width="48" height="48">
                     <span>
                         <strong>Digital LogBook<span>+</span></strong>
                         <small>Universiti Kebangsaan Malaysia</small>
                     </span>
                 </a>
-                <span class="top-note">Final Year Project <b>Semester 1 2026/2027</b></span>
+                <span class="top-note">Final Year Project @if ($semester)<b>{{ $semester->name }}</b>@endif</span>
             </div>
         </header>
 
@@ -259,11 +262,21 @@
                 <h1>Every FYP week, written, <span class="sign">signed<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14c30-9 62-11 96-7s68 6 98-4"/></svg></span> and approved in one place.</h1>
                 <p class="lead">Students fill in the weekly logbook and sign it. Supervisors approve and sign, or send it back with a comment. The FYP coordinator sees every student's progress.</p>
                 <div class="actions">
-                    <a class="btn btn-main" href="student/dashboard.html">
-                        View demo
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </a>
-                    <a class="btn btn-line" href="login.html">Log in</a>
+                    @if ($demo)
+                        <form method="POST" action="{{ route('demo.enter', 'student') }}" data-demo-enter="student">
+                            @csrf
+                            <button type="submit" class="btn btn-main">
+                                View demo
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </button>
+                        </form>
+                        <a class="btn btn-line" href="{{ route('login') }}">Log in</a>
+                    @else
+                        <a class="btn btn-main" href="{{ route('login') }}">
+                            Log in
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                    @endif
                 </div>
                 <ul class="facts">
                     <li><b>14</b><span>weeks a semester</span></li>
@@ -278,7 +291,7 @@
                     <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                 </div>
                 <div class="shot">
-                    <img src="shots/entry.png" alt="A week 4 logbook entry, approved and signed by the student and the supervisor" width="1440" height="900">
+                    <img src="{{ asset('images/landing/entry.png') }}" alt="A week 4 logbook entry, approved and signed by the student and the supervisor" width="1440" height="900">
                 </div>
                 <div class="chip chip-ok">
                     <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>
@@ -303,7 +316,7 @@
         <section aria-labelledby="roles-title">
             <div class="head" data-in>
                 <h2 id="roles-title">Three accounts, one logbook</h2>
-                <p>Each person signs in to the view they need. The demo bar at the bottom of every page switches between them.</p>
+                <p>Each person signs in to the view they need.@if ($demo) The demo bar at the bottom of every page switches between them.@endif</p>
             </div>
             <div class="roles">
                 <article class="role student" data-in>
@@ -316,7 +329,7 @@
                         <li>Due dates, late tags and overdue weeks</li>
                         <li>Printable full logbook for submission</li>
                     </ul>
-                    <div class="role-shot"><img src="shots/student.png" alt="Student dashboard" loading="lazy" width="1440" height="900"></div>
+                    <div class="role-shot"><img src="{{ asset('images/landing/student.png') }}" alt="Student dashboard" loading="lazy" width="1440" height="900"></div>
                 </article>
                 <article class="role supervisor" data-in style="--d: 0.08s">
                     <div class="role-top">
@@ -328,7 +341,7 @@
                         <li>Students falling behind, with missing weeks</li>
                         <li>Progress report for each student</li>
                     </ul>
-                    <div class="role-shot"><img src="shots/supervisor.png" alt="Supervisor dashboard" loading="lazy" width="1440" height="900"></div>
+                    <div class="role-shot"><img src="{{ asset('images/landing/supervisor.png') }}" alt="Supervisor dashboard" loading="lazy" width="1440" height="900"></div>
                 </article>
                 <article class="role coordinator" data-in style="--d: 0.16s">
                     <div class="role-top">
@@ -340,7 +353,7 @@
                         <li>Semesters, weeks and deadlines</li>
                         <li>Faculty-wide reports and Excel export</li>
                     </ul>
-                    <div class="role-shot"><img src="shots/coordinator.png" alt="Coordinator dashboard" loading="lazy" width="1440" height="900"></div>
+                    <div class="role-shot"><img src="{{ asset('images/landing/coordinator.png') }}" alt="Coordinator dashboard" loading="lazy" width="1440" height="900"></div>
                 </article>
             </div>
         </section>
@@ -348,7 +361,7 @@
         <section aria-labelledby="flow-title">
             <div class="flow">
                 <div class="shot" data-in>
-                    <img src="shots/review.png" alt="A supervisor reviewing a pending week 5 entry, with the comment box and signature pad" loading="lazy" width="1440" height="900">
+                    <img src="{{ asset('images/landing/review.png') }}" alt="A supervisor reviewing a pending week 5 entry, with the comment box and signature pad" loading="lazy" width="1440" height="900">
                 </div>
                 <div data-in style="--d: 0.08s">
                     <h2 id="flow-title">One entry, start to finish</h2>
@@ -381,7 +394,7 @@
 
     <footer>
         <div class="wrap">
-            <span class="who"><img src="images/ukm-crest.png" alt="" width="28" height="28">Digital LogBook+, Final Year Project, Universiti Kebangsaan Malaysia</span>
+            <span class="who"><img src="{{ asset('images/ukm-crest.png') }}" alt="" width="28" height="28">Digital LogBook+, Final Year Project, Universiti Kebangsaan Malaysia</span>
             <span>Built with Laravel 12, Blade and Tailwind CSS 4. <a href="https://github.com/Mierul01/LogBookDigital-">Source code on GitHub</a></span>
         </div>
     </footer>
