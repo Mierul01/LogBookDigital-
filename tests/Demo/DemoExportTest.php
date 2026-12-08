@@ -14,7 +14,7 @@ use Tests\TestCase;
 /**
  * Builds a static, read-only demo of the app (sample data, every page per role) for GitHub Pages.
  * Run: DEMO_OUT=../demo-site php vendor/bin/phpunit tests/Demo/DemoExportTest.php, then copy
- * public/build, public/images, public/favicon.ico and tests/Demo/site/* into that folder.
+ * public/build, public/images, public/favicon.ico and tests/Demo/site/* (with the shots folder) into that folder.
  */
 class DemoExportTest extends TestCase
 {
