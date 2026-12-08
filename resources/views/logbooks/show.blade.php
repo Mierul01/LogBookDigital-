@@ -242,8 +242,8 @@
                                         @foreach ($event->changes as $field => [$old, $new])
                                             <div>
                                                 <dt class="font-semibold text-zinc-700">{{ __(App\Models\LogbookEvent::TRACKED[$field] ?? $field) }}</dt>
-                                                <dd class="text-red-600 line-through decoration-red-300">{{ Str::limit((string) ($old ?? '—'), 400) }}</dd>
-                                                <dd class="text-emerald-700">{{ Str::limit((string) ($new ?? '—'), 400) }}</dd>
+                                                <dd class="text-red-600 line-through decoration-red-300">{{ Str::limit((string) ($old ?? '–'), 400) }}</dd>
+                                                <dd class="text-emerald-700">{{ Str::limit((string) ($new ?? '–'), 400) }}</dd>
                                             </div>
                                         @endforeach
                                     </dl>

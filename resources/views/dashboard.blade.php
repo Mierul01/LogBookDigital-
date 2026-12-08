@@ -13,7 +13,7 @@
 
     $hours = $stats['review_hours'];
     $reviewTime = match (true) {
-        $hours === null => '—',
+        $hours === null => '–',
         $hours < 1 => max(1, round($hours * 60)).' min',
         $hours < 48 => round($hours, 1).' h',
         default => round($hours / 24, 1).' days',
@@ -241,7 +241,7 @@
                                 <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">{{ $user->supervisor?->initials() ?? '?' }}</span>
                                 <div class="min-w-0">
                                     <p class="truncate text-sm font-semibold text-zinc-900">{{ $user->supervisor?->name ?? 'Not assigned' }}</p>
-                                    <p class="truncate text-xs text-zinc-500">{{ $user->supervisor?->email ?? '—' }}</p>
+                                    <p class="truncate text-xs text-zinc-500">{{ $user->supervisor?->email ?? '–' }}</p>
                                 </div>
                             </div>
                         </div>

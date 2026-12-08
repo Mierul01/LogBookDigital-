@@ -76,7 +76,7 @@ class ImportController extends Controller
                 }
 
                 if ($errors) {
-                    $skipped[] = ['line' => $line, 'username' => $username ?: '—', 'reason' => implode(' ', $errors)];
+                    $skipped[] = ['line' => $line, 'username' => $username ?: '–', 'reason' => implode(' ', $errors)];
 
                     continue;
                 }

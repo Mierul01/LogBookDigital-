@@ -41,13 +41,13 @@
                             ['Weeks logged', $stats['total'].' / '.$stats['weeks'], 'calendar'],
                             ['Reviewed', $stats['reviewed'], 'shield'],
                             ['Awaiting review', $stats['total'] - $stats['reviewed'], 'clock'],
-                            ['Last activity', $stats['last_entry']?->diffForHumans() ?? '—', 'sparkles'],
+                            ['Last activity', $stats['last_entry']?->diffForHumans() ?? '–', 'sparkles'],
                         ]
                         : [
                             ['Students', $stats['students'], 'users'],
                             ['Entries received', $stats['total'], 'document'],
                             ['Signed', $stats['reviewed'], 'shield'],
-                            ['Last activity', $stats['last_entry']?->diffForHumans() ?? '—', 'sparkles'],
+                            ['Last activity', $stats['last_entry']?->diffForHumans() ?? '–', 'sparkles'],
                         ];
                 @endphp
                 @foreach ($quick as [$label, $value, $icon])
@@ -81,7 +81,7 @@
                         [$user->isStudent() ? 'Matric no.' : 'Username', $user->username],
                         ['Role', ucfirst($user->role)],
                         $user->isStudent() ? ['Supervisor', $user->supervisor?->name ?? 'Not assigned'] : null,
-                        ['Email', $user->email ?? '—'],
+                        ['Email', $user->email ?? '–'],
                         ['Member since', $user->created_at->format('j F Y')],
                     ]) as [$label, $value])
                         <div class="flex items-center justify-between gap-4 py-3.5 text-sm">

@@ -71,14 +71,14 @@
                                 </div>
                             </td>
                             <td class="px-5 py-3"><span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ring-1 ring-inset {{ $roleTone }}">{{ __(ucfirst($account->role)) }}</span></td>
-                            <td class="px-5 py-3 text-zinc-600">{{ $account->email ?? '—' }}</td>
+                            <td class="px-5 py-3 text-zinc-600">{{ $account->email ?? '–' }}</td>
                             <td class="px-5 py-3 text-zinc-600">
                                 @if ($account->isStudent())
                                     {{ $account->supervisor?->name ?? 'Not assigned' }}
                                 @elseif ($account->isSupervisor())
                                     <a href="{{ route('admin.users.index', ['role' => 'student', 'supervisor' => $account->id]) }}" class="hover:text-brand-600">{{ $account->students_count }} {{ __(Str::plural('student', $account->students_count)) }}</a>
                                 @else
-                                    —
+                                    –
                                 @endif
                             </td>
                             <td class="px-5 py-3">
@@ -91,7 +91,7 @@
                                         @endif
                                     </a>
                                 @else
-                                    <span class="text-zinc-400">—</span>
+                                    <span class="text-zinc-400">–</span>
                                 @endif
                             </td>
                             <td class="px-5 py-3 text-right whitespace-nowrap">

@@ -37,7 +37,7 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-6 py-4 text-zinc-600">{{ $student->email ?? '—' }}</td>
+                            <td class="px-6 py-4 text-zinc-600">{{ $student->email ?? '–' }}</td>
                             <td class="px-6 py-4">
                                 <a href="{{ route('logbooks.index', ['student' => $student->id]) }}" class="block w-48">
                                     <div class="flex justify-between text-xs">
