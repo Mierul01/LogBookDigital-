@@ -67,29 +67,61 @@
             @endif
         </div>
 
-        <p class="nav-section">{{ __('Account') }}</p>
-        <div class="space-y-1">
-            <a href="{{ route('profile') }}" @class(['nav-link', 'active' => request()->routeIs('profile')])>
-                <x-icon name="user" /> {{ __('Profile') }}
-            </a>
-            <form method="POST" action="{{ route('logout') }}" data-confirm="You will need to sign in again to access your logbook." data-confirm-title="Log out?" data-confirm-button="Yes, log out" data-confirm-icon="question">
-                @csrf
-                <button type="submit" class="nav-link w-full hover:!bg-red-50 hover:!text-red-600">
-                    <x-icon name="logout" /> {{ __('Log out') }}
-                </button>
-            </form>
-        </div>
     </nav>
 
+    {{-- Account menu: opens upwards from the user card --}}
     <div class="relative p-4">
-        <a href="{{ route('profile') }}" class="flex items-center gap-3 rounded-xl bg-zinc-50 p-3 ring-1 ring-zinc-200 transition duration-200 hover:bg-brand-50">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">{{ $user->initials() }}</span>
-            <span class="min-w-0 flex-1">
-                <span class="block truncate text-sm font-semibold text-zinc-900">{{ $user->name }}</span>
-                <span class="block truncate text-xs text-zinc-500">{{ __(ucfirst($user->role)) }} · {{ $user->username }}</span>
-            </span>
-            <x-icon name="chevron-right" class="h-4 w-4 text-zinc-500" />
-        </a>
+        <details class="group/account relative" data-dropdown>
+            <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl bg-zinc-50 p-3 ring-1 ring-zinc-200 transition duration-200 hover:bg-brand-50 group-open/account:bg-brand-50 group-open/account:ring-brand-200 [&::-webkit-details-marker]:hidden" aria-label="{{ __('Account menu') }}">
+                <span class="relative shrink-0">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">{{ $user->initials() }}</span>
+                    <span class="absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+                </span>
+                <span class="min-w-0 flex-1">
+                    <span class="block truncate text-sm font-semibold text-zinc-900">{{ $user->name }}</span>
+                    <span class="block truncate text-xs text-zinc-500">{{ __(ucfirst($user->role)) }} · {{ $user->username }}</span>
+                </span>
+                <x-icon name="chevron-up-down" class="h-4 w-4 shrink-0 text-zinc-500" />
+            </summary>
+
+            <div class="absolute inset-x-0 bottom-full z-50 mb-2 animate-scale-in overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-[0_16px_40px_-12px_rgba(16,24,40,0.25)]">
+                <div class="flex items-center gap-3 border-b border-zinc-100 bg-brand-50/60 px-4 py-3.5">
+                    <span class="relative shrink-0">
+                        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">{{ $user->initials() }}</span>
+                        <span class="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+                    </span>
+                    <span class="min-w-0">
+                        <span class="block truncate text-sm font-semibold text-zinc-900">{{ $user->name }}</span>
+                        <span class="block truncate text-xs text-zinc-500">{{ $user->email ?? $user->username }}</span>
+                        <span class="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>{{ __('Signed in') }}</span>
+                    </span>
+                </div>
+                <nav class="p-1.5 text-sm" aria-label="{{ __('Account') }}">
+                    <a href="{{ route('profile') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900">
+                        <x-icon name="user" class="h-[18px] w-[18px] text-zinc-500" /> {{ __('View profile') }}
+                    </a>
+                    @if ($user->isStudent())
+                        <a href="{{ route('logbooks.report') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900">
+                            <x-icon name="printer" class="h-[18px] w-[18px] text-zinc-500" /> {{ __('Print full logbook') }}
+                        </a>
+                    @else
+                        <a href="{{ route('reports.index') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900">
+                            <x-icon name="chart" class="h-[18px] w-[18px] text-zinc-500" /> {{ __('Progress reports') }}
+                        </a>
+                    @endif
+                    <a href="{{ route('profile') }}#password" class="flex items-center gap-3 rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900">
+                        <x-icon name="key" class="h-[18px] w-[18px] text-zinc-500" /> {{ __('Change password') }}
+                    </a>
+                    <div class="my-1.5 border-t border-zinc-100"></div>
+                    <form method="POST" action="{{ route('logout') }}" data-confirm="You will need to sign in again to access your logbook." data-confirm-title="Log out?" data-confirm-button="Yes, log out" data-confirm-icon="question">
+                        @csrf
+                        <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-medium text-red-600 transition hover:bg-red-50">
+                            <x-icon name="logout" class="h-[18px] w-[18px]" /> {{ __('Log out') }}
+                        </button>
+                    </form>
+                </nav>
+            </div>
+        </details>
     </div>
 </aside>
 
@@ -202,13 +234,13 @@
         </div>
     </header>
 
-    <main class="mx-auto max-w-[1500px] px-4 py-6 sm:px-6 lg:px-7 lg:py-7">
+    <main class="mx-auto max-w-[1500px] px-4 pt-6 pb-4 sm:px-6 lg:px-7 lg:pt-7">
         <x-flash />
         {{ $slot }}
     </main>
 
-    <footer class="mx-auto max-w-[1500px] px-4 pb-8 sm:px-6 lg:px-7">
-        <div class="border-t border-zinc-200 pt-6 text-center text-xs text-zinc-400">
+    <footer class="mx-auto max-w-[1500px] px-4 pb-3 sm:px-6 lg:px-7">
+        <div class="border-t border-zinc-200 pt-3 text-center text-xs text-zinc-500">
             <p>&copy; {{ date('Y') }} Digital LogBook+ · Universiti Kebangsaan Malaysia</p>
         </div>
     </footer>

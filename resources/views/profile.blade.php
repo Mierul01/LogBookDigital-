@@ -172,7 +172,7 @@
                 </div>
             </form>
 
-            <form method="POST" action="{{ route('profile.password') }}" class="card" data-reveal>
+            <form id="password" method="POST" action="{{ route('profile.password') }}" class="card scroll-mt-20" data-reveal>
                 @csrf @method('PUT')
                 <div class="card-header">
                     <span class="card-icon bg-zinc-100 text-zinc-700"><x-icon name="lock" class="h-5 w-5" /></span>
