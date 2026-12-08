@@ -25,7 +25,7 @@ A weekly project logbook for UKM students and their supervisors, built with **La
 - Signed entries are locked, and every entry keeps a full change history (who changed what, and the old text).
 - Notifications in the top bar and by email, a daily reminder on each week's due date, and a Monday summary for supervisors.
 - The **full logbook** shows all 14 weeks with both signatures, ready to print or save as PDF.
-- Forgot password by email, and a light/dark mode switch.
+- Forgot password by email.
 
 ## Running it locally
 
@@ -89,7 +89,7 @@ php artisan test
 - Every form has CSRF protection, and deletes use `DELETE` requests instead of GET links.
 - Access checks now happen on the server for every action. For example, a supervisor can only see and sign their own students' entries.
 - Blade escapes every value it prints, which closes the XSS holes in the old pages.
-- Anyone could self-register as a supervisor before, and that's still true. Students are still added by their supervisor.
+- Anyone could self-register as a supervisor before. Public sign-up is now closed: the Ketua Program creates accounts, and supervisors can still add their own students.
 
 ## Live demo (the real Laravel app)
 
