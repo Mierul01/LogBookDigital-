@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en" class="app-bg h-full">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard · Digital LogBook+</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
+    <link rel="preload" as="style" href="../build/assets/app-BUcF9c-j.css" /><link rel="modulepreload" as="script" href="../build/assets/app-N12f5xCG.js" /><link rel="stylesheet" href="../build/assets/app-BUcF9c-j.css" /><script type="module" src="../build/assets/app-N12f5xCG.js"></script><link rel="stylesheet" href="../demo.css"><script src="../demo.js" defer></script>
+</head>
+<body class="app-bg h-full font-sans text-zinc-900 antialiased">
+
+
+<div data-sidebar-backdrop data-sidebar-toggle class="fixed inset-0 z-30 hidden bg-zinc-950/60 backdrop-blur-sm lg:hidden"></div>
+
+
+<aside data-sidebar class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col app-sidebar transition-transform duration-300 ease-(--ease-out-soft) lg:translate-x-0">
+    
+
+    <a href="dashboard.html" class="group relative flex items-center gap-3 px-5 pt-6 pb-5">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 ring-1 ring-zinc-200">
+            <img src="../images/ukm.png" alt="UKM" class="h-full w-full object-contain">
+        </span>
+        <span class="min-w-0 leading-tight">
+            <span class="block text-[14px] font-bold tracking-tight text-zinc-900">Digital LogBook<span class="text-ukm-gold">+</span></span>
+            <span class="mt-0.5 block text-[10.5px] whitespace-nowrap text-zinc-500">Universiti Kebangsaan Malaysia</span>
+        </span>
+    </a>
+
+    <div class="mx-5 border-t border-zinc-200"></div>
+
+    <nav class="relative flex-1 overflow-y-auto px-5 pb-5">
+        <p class="nav-section">Main menu</p>
+        <div class="space-y-1">
+            <a href="dashboard.html" class="nav-link active">
+                <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955a1.126 1.126 0 0 1 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+</svg>
+ Dashboard
+            </a>
+            <a href="logbooks.html" class="nav-link">
+                <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+</svg>
+ My Logbook
+            </a>
+                                        <a href="new-entry.html" class="nav-link">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+</svg>
+ New Entry
+                </a>
+                    </div>
+
+    </nav>
+
+    
+    <div class="relative p-4">
+        <details class="group/account relative" data-dropdown>
+            <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl bg-zinc-50 p-3 ring-1 ring-zinc-200 transition duration-200 hover:bg-brand-50 group-open/account:bg-brand-50 group-open/account:ring-brand-200 [&::-webkit-details-marker]:hidden" aria-label="Account menu">
+                <span class="relative shrink-0">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">MA</span>
+                    <span class="absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+                </span>
+                <span class="min-w-0 flex-1">
+                    <span class="block truncate text-sm font-semibold text-zinc-900">Muhamad Amirul Aiman</span>
+                    <span class="block truncate text-xs text-zinc-500">Student · A192910</span>
+                </span>
+                <svg class="h-4 w-4 shrink-0 text-zinc-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+</svg>
+            </summary>
+
+            <div class="absolute inset-x-0 bottom-full z-50 mb-2 animate-scale-in overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-[0_16px_40px_-12px_rgba(16,24,40,0.25)]">
+                <div class="flex items-center gap-3 border-b border-zinc-100 bg-brand-50/60 px-4 py-3.5">
+                    <span class="relative shrink-0">
+                        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">MA</span>
+                        <span class="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+                    </span>
+                    <span class="min-w-0">
+                        <span class="block truncate text-sm font-semibold text-zinc-900">Muhamad Amirul Aiman</span>
+                        <span class="block truncate text-xs text-zinc-500">a192910@example.com</span>
+                        <span class="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Signed in</span>
+                    </span>
+                </div>
+                <nav class="p-1.5 text-sm" aria-label="Account">
+                    <a href="profile.html" class="flex items-center gap-3 rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900">
+                        <svg class="h-[18px] w-[18px] text-zinc-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+</svg>
+ View profile
+                    </a>
+                                            <a href="report.html" class="flex items-center gap-3 rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900">
+                            <svg class="h-[18px] w-[18px] text-zinc-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z" />
+</svg>
+ Print full logbook
+                        </a>
+                                        <a href="profile.html#password" class="flex items-center gap-3 rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900">
+                        <svg class="h-[18px] w-[18px] text-zinc-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z" />
+</svg>
+ Change password
+                    </a>
+                    <div class="my-1.5 border-t border-zinc-100"></div>
+                    <form method="POST" action="../index.html" data-demo-logout data-confirm="You will need to sign in again to access your logbook." data-confirm-title="Log out?" data-confirm-button="Yes, log out" data-confirm-icon="question">
+                                                <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-medium text-red-600 transition hover:bg-red-50">
+                            <svg class="h-[18px] w-[18px]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+</svg>
+ Log out
+                        </button>
+                    </form>
+                </nav>
+            </div>
+        </details>
+    </div>
+</aside>
+
+<div class="lg:pl-64">
+    
+    <header data-topbar class="app-topbar sticky top-0 z-20 border-b backdrop-blur-md transition-shadow duration-300">
+                <div class="mx-auto flex h-16 max-w-[1500px] items-center gap-3 px-4 sm:px-6 lg:px-7">
+            <button type="button" data-sidebar-toggle class="icon-btn -ml-1 lg:hidden" aria-label="Open menu">
+                <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+</svg>
+            </button>
+
+            <div class="min-w-0 flex-1 animate-fade-in">
+                <nav aria-label="Breadcrumb" class="flex items-center gap-1 text-[11px] font-medium text-zinc-400">
+                    <a href="dashboard.html" class="inline-flex items-center gap-1 transition hover:text-brand-600">
+                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955a1.126 1.126 0 0 1 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+</svg>
+ Home
+                    </a>
+                                    </nav>
+                <div class="flex min-w-0 items-baseline gap-2.5">
+                    <h1 class="shrink-0 truncate text-lg leading-tight font-bold tracking-tight text-zinc-900">Dashboard</h1>
+                                            <span class="hidden h-1 w-1 shrink-0 translate-y-[-3px] rounded-full bg-zinc-300 lg:block"></span>
+                        <p class="hidden truncate text-sm text-zinc-500 lg:block">Your final year project logbook at a glance</p>
+                                    </div>
+            </div>
+
+            
+            <form method="GET" action="#" class="relative hidden w-72 shrink-0 md:block" role="search">
+                <svg class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+</svg>
+                <input type="search" name="q" value="" data-global-search
+                       placeholder="Search entries… (Ctrl+K)" aria-label="Search logbook entries"
+                       class="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2.5 pr-3 pl-10 text-sm text-zinc-900 transition placeholder:text-zinc-400 focus:border-brand-500 focus:bg-white focus:outline-none">
+            </form>
+
+            <span class="hidden shrink-0 items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-medium text-zinc-600 xl:inline-flex">
+                <svg class="h-3.5 w-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+</svg>
+ Tue, 8 Dec 2026
+            </span>
+
+            
+                        <details class="group relative shrink-0" data-dropdown>
+                <summary class="icon-btn relative flex cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden" aria-label="Notifications">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+</svg>
+                                            <span class="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ukm-red px-1 text-[10px] font-bold text-white ring-2 ring-white">2</span>
+                                    </summary>
+                <div class="absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] origin-top-right animate-scale-in overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_20px_40px_-12px_rgba(16,24,40,0.25)]">
+                    <div class="flex items-center justify-between border-b border-zinc-100 px-4 py-3">
+                        <p class="text-sm font-semibold">Notifications</p>
+                                                    <form method="POST" action="#">
+                                                                <button type="submit" class="text-xs font-semibold text-brand-600 hover:text-brand-800">Mark all read</button>
+                            </form>
+                                            </div>
+                    <ul class="max-h-96 divide-y divide-zinc-100 overflow-y-auto">
+                                                                                <li>
+                                <a href="#" data-demo-off class="flex gap-3 px-4 py-3 text-sm transition hover:bg-zinc-50 bg-brand-50/40">
+                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+</svg>
+</span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block leading-snug font-semibold text-zinc-900">Week 4 was approved and signed.</span>
+                                        <span class="mt-0.5 block text-xs text-zinc-400">3 hours ago</span>
+                                    </span>
+                                                                            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-600"></span>
+                                                                    </a>
+                            </li>
+                                                                                <li>
+                                <a href="#" data-demo-off class="flex gap-3 px-4 py-3 text-sm transition hover:bg-zinc-50 bg-brand-50/40">
+                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-orange-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+</svg>
+</span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block leading-snug font-semibold text-zinc-900">Week 5 was sent back. Please read the comment and fix it.</span>
+                                        <span class="mt-0.5 block text-xs text-zinc-400">23 hours ago</span>
+                                    </span>
+                                                                            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-600"></span>
+                                                                    </a>
+                            </li>
+                                            </ul>
+                </div>
+            </details>
+
+                            <div class="flex shrink-0 items-center gap-2 [&_.btn]:px-3.5 [&_.btn]:py-2"><a href="new-entry.html" class="btn btn-primary"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+</svg>
+ <span class="hidden sm:inline">New entry</span></a></div>
+                    </div>
+    </header>
+
+    <main class="mx-auto max-w-[1500px] px-4 pt-6 pb-4 sm:px-6 lg:px-7 lg:pt-7">
+                <div class="grid gap-3.5 xl:grid-cols-[minmax(0,1fr)_330px]">
+        
+        <div class="min-w-0 space-y-3.5">
+            
+                        <section class="card animate-fade-up flex flex-wrap items-center gap-4 px-5 py-4 sm:flex-nowrap sm:px-6">
+                                    <div class="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-brand-600 leading-none text-white" title="Semester 1 2026/2027">
+                        <span class="text-[10px] font-semibold tracking-wide uppercase opacity-80">Week</span>
+                        <span class="mt-1 text-2xl font-bold">6</span>
+                        <span class="mt-0.5 text-[10px] opacity-80">of 14</span>
+                    </div>
+                
+                <div class="min-w-0 flex-1">
+                    <h2 class="text-xl font-bold tracking-tight text-zinc-900">Good morning, <span class="text-brand-700">Muhamad</span></h2>
+                    <p class="mt-0.5 text-sm text-zinc-600">
+                                                    Your supervisor sent back 1 entry. Fix it and send it again.
+                                            </p>
+                    <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500">
+                        <span class="inline-flex items-center gap-1"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+</svg>
+ Semester 1 2026/2027</span>
+                                                                                    <span class="inline-flex min-w-0 items-center gap-1" title="Digital LogBook+: a weekly FYP logbook for UKM"><svg class="h-3.5 w-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
+</svg>
+ <span class="truncate">FYP 1 · Digital LogBook+: a weekly FYP logbook for UKM</span></span>
+                                                                        </p>
+                </div>
+
+                                    <a href="logbooks.html" class="btn btn-primary w-full shrink-0 sm:w-auto">Fix sent-back entries</a>
+                            </section>
+
+            
+            
+            <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+                                    <a href="new-entry.html" class="dash-card group block overflow-hidden px-4 pt-4 transition hover:-translate-y-0.5 hover:border-zinc-300" data-reveal>
+                        <div class="flex items-start gap-3">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-black/20">
+                                <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+</svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-medium text-zinc-500">Weeks logged</p>
+                                <p class="mt-0.5 text-2xl leading-tight font-bold text-zinc-900">5/14</p>
+                            </div>
+                        </div>
+                        <p class="mt-2 truncate text-xs text-zinc-500">Week 6 is next</p>
+                        <div class="-mx-4 mt-1.5"><svg viewBox="0 0 200 48" preserveAspectRatio="none" class="h-12 w-full block h-11 w-full" aria-hidden="true">
+    <defs>
+        <linearGradient id="spark-kH5Y85DR" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2f66b5" stop-opacity="0.45" />
+            <stop offset="1" stop-color="#2f66b5" stop-opacity="0" />
+        </linearGradient>
+    </defs>
+            <path d="M0.00,39.22 C2.56,38.26 10.26,35.37 15.38,33.44 C20.51,31.52 25.64,29.59 30.77,27.67 C35.90,25.74 41.03,23.81 46.15,21.89 C51.28,19.96 56.41,17.07 61.54,16.11 C66.67,15.15 71.79,16.11 76.92,16.11 C82.05,16.11 87.18,16.11 92.31,16.11 C97.44,16.11 102.56,16.11 107.69,16.11 C112.82,16.11 117.95,16.11 123.08,16.11 C128.21,16.11 133.33,16.11 138.46,16.11 C143.59,16.11 148.72,16.11 153.85,16.11 C158.97,16.11 164.10,16.11 169.23,16.11 C174.36,16.11 179.49,16.11 184.62,16.11 C189.74,16.11 197.44,16.11 200.00,16.11 L200,48 L0,48 Z" fill="url(#spark-kH5Y85DR)" />
+        <path d="M0.00,39.22 C2.56,38.26 10.26,35.37 15.38,33.44 C20.51,31.52 25.64,29.59 30.77,27.67 C35.90,25.74 41.03,23.81 46.15,21.89 C51.28,19.96 56.41,17.07 61.54,16.11 C66.67,15.15 71.79,16.11 76.92,16.11 C82.05,16.11 87.18,16.11 92.31,16.11 C97.44,16.11 102.56,16.11 107.69,16.11 C112.82,16.11 117.95,16.11 123.08,16.11 C128.21,16.11 133.33,16.11 138.46,16.11 C143.59,16.11 148.72,16.11 153.85,16.11 C158.97,16.11 164.10,16.11 169.23,16.11 C174.36,16.11 179.49,16.11 184.62,16.11 C189.74,16.11 197.44,16.11 200.00,16.11" fill="none" stroke="#2f66b5" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    </svg>
+</div>
+                    </a>
+                                    <a href="logbooks.html" class="dash-card group block overflow-hidden px-4 pt-4 transition hover:-translate-y-0.5 hover:border-zinc-300" data-reveal>
+                        <div class="flex items-start gap-3">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-lg shadow-black/20">
+                                <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+</svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-medium text-zinc-500">Approved</p>
+                                <p class="mt-0.5 text-2xl leading-tight font-bold text-zinc-900">3</p>
+                            </div>
+                        </div>
+                        <p class="mt-2 truncate text-xs text-zinc-500">Signed by your supervisor</p>
+                        <div class="-mx-4 mt-1.5"><svg viewBox="0 0 200 48" preserveAspectRatio="none" class="h-12 w-full block h-11 w-full" aria-hidden="true">
+    <defs>
+        <linearGradient id="spark-l7UcAPcT" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#34d399" stop-opacity="0.45" />
+            <stop offset="1" stop-color="#34d399" stop-opacity="0" />
+        </linearGradient>
+    </defs>
+            <path d="M0.00,35.37 C2.56,33.77 10.26,27.35 15.38,25.74 C20.51,24.14 25.64,27.35 30.77,25.74 C35.90,24.14 41.03,17.72 46.15,16.11 C51.28,14.51 56.41,16.11 61.54,16.11 C66.67,16.11 71.79,16.11 76.92,16.11 C82.05,16.11 87.18,16.11 92.31,16.11 C97.44,16.11 102.56,16.11 107.69,16.11 C112.82,16.11 117.95,16.11 123.08,16.11 C128.21,16.11 133.33,16.11 138.46,16.11 C143.59,16.11 148.72,16.11 153.85,16.11 C158.97,16.11 164.10,16.11 169.23,16.11 C174.36,16.11 179.49,16.11 184.62,16.11 C189.74,16.11 197.44,16.11 200.00,16.11 L200,48 L0,48 Z" fill="url(#spark-l7UcAPcT)" />
+        <path d="M0.00,35.37 C2.56,33.77 10.26,27.35 15.38,25.74 C20.51,24.14 25.64,27.35 30.77,25.74 C35.90,24.14 41.03,17.72 46.15,16.11 C51.28,14.51 56.41,16.11 61.54,16.11 C66.67,16.11 71.79,16.11 76.92,16.11 C82.05,16.11 87.18,16.11 92.31,16.11 C97.44,16.11 102.56,16.11 107.69,16.11 C112.82,16.11 117.95,16.11 123.08,16.11 C128.21,16.11 133.33,16.11 138.46,16.11 C143.59,16.11 148.72,16.11 153.85,16.11 C158.97,16.11 164.10,16.11 169.23,16.11 C174.36,16.11 179.49,16.11 184.62,16.11 C189.74,16.11 197.44,16.11 200.00,16.11" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    </svg>
+</div>
+                    </a>
+                                    <a href="logbooks.html" class="dash-card group block overflow-hidden px-4 pt-4 transition hover:-translate-y-0.5 hover:border-zinc-300" data-reveal>
+                        <div class="flex items-start gap-3">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 text-white shadow-lg shadow-black/20">
+                                <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+</svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-medium text-zinc-500">Awaiting review</p>
+                                <p class="mt-0.5 text-2xl leading-tight font-bold text-zinc-900">1</p>
+                            </div>
+                        </div>
+                        <p class="mt-2 truncate text-xs text-zinc-500">With your supervisor</p>
+                        <div class="-mx-4 mt-1.5"><svg viewBox="0 0 200 48" preserveAspectRatio="none" class="h-12 w-full block h-11 w-full" aria-hidden="true">
+    <defs>
+        <linearGradient id="spark-y7Kiic5a" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f5b41a" stop-opacity="0.45" />
+            <stop offset="1" stop-color="#f5b41a" stop-opacity="0" />
+        </linearGradient>
+    </defs>
+            <path d="M0.00,45.00 C2.56,45.00 10.26,45.00 15.38,45.00 C20.51,40.19 25.64,16.11 30.77,16.11 C35.90,16.11 41.03,40.19 46.15,45.00 C51.28,45.00 56.41,45.00 61.54,45.00 C66.67,45.00 71.79,45.00 76.92,45.00 C82.05,45.00 87.18,45.00 92.31,45.00 C97.44,45.00 102.56,45.00 107.69,45.00 C112.82,45.00 117.95,45.00 123.08,45.00 C128.21,45.00 133.33,45.00 138.46,45.00 C143.59,45.00 148.72,45.00 153.85,45.00 C158.97,45.00 164.10,45.00 169.23,45.00 C174.36,45.00 179.49,45.00 184.62,45.00 C189.74,45.00 197.44,45.00 200.00,45.00 L200,48 L0,48 Z" fill="url(#spark-y7Kiic5a)" />
+        <path d="M0.00,45.00 C2.56,45.00 10.26,45.00 15.38,45.00 C20.51,40.19 25.64,16.11 30.77,16.11 C35.90,16.11 41.03,40.19 46.15,45.00 C51.28,45.00 56.41,45.00 61.54,45.00 C66.67,45.00 71.79,45.00 76.92,45.00 C82.05,45.00 87.18,45.00 92.31,45.00 C97.44,45.00 102.56,45.00 107.69,45.00 C112.82,45.00 117.95,45.00 123.08,45.00 C128.21,45.00 133.33,45.00 138.46,45.00 C143.59,45.00 148.72,45.00 153.85,45.00 C158.97,45.00 164.10,45.00 169.23,45.00 C174.36,45.00 179.49,45.00 184.62,45.00 C189.74,45.00 197.44,45.00 200.00,45.00" fill="none" stroke="#f5b41a" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    </svg>
+</div>
+                    </a>
+                                    <a href="logbooks.html" class="dash-card group block overflow-hidden px-4 pt-4 transition hover:-translate-y-0.5 hover:border-zinc-300" data-reveal>
+                        <div class="flex items-start gap-3">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 text-white shadow-lg shadow-black/20">
+                                <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+</svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-medium text-zinc-500">Needs fixing</p>
+                                <p class="mt-0.5 text-2xl leading-tight font-bold text-zinc-900">1</p>
+                            </div>
+                        </div>
+                        <p class="mt-2 truncate text-xs text-zinc-500">Read the comment and resend</p>
+                        <div class="-mx-4 mt-1.5"><svg viewBox="0 0 200 48" preserveAspectRatio="none" class="h-12 w-full block h-11 w-full" aria-hidden="true">
+    <defs>
+        <linearGradient id="spark-vIt7XChA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fb923c" stop-opacity="0.45" />
+            <stop offset="1" stop-color="#fb923c" stop-opacity="0" />
+        </linearGradient>
+    </defs>
+            <path d="M0.00,45.00 C2.56,45.00 10.26,45.00 15.38,45.00 C20.51,45.00 25.64,45.00 30.77,45.00 C35.90,45.00 41.03,45.00 46.15,45.00 C51.28,40.19 56.41,16.11 61.54,16.11 C66.67,16.11 71.79,40.19 76.92,45.00 C82.05,45.00 87.18,45.00 92.31,45.00 C97.44,45.00 102.56,45.00 107.69,45.00 C112.82,45.00 117.95,45.00 123.08,45.00 C128.21,45.00 133.33,45.00 138.46,45.00 C143.59,45.00 148.72,45.00 153.85,45.00 C158.97,45.00 164.10,45.00 169.23,45.00 C174.36,45.00 179.49,45.00 184.62,45.00 C189.74,45.00 197.44,45.00 200.00,45.00 L200,48 L0,48 Z" fill="url(#spark-vIt7XChA)" />
+        <path d="M0.00,45.00 C2.56,45.00 10.26,45.00 15.38,45.00 C20.51,45.00 25.64,45.00 30.77,45.00 C35.90,45.00 41.03,45.00 46.15,45.00 C51.28,40.19 56.41,16.11 61.54,16.11 C66.67,16.11 71.79,40.19 76.92,45.00 C82.05,45.00 87.18,45.00 92.31,45.00 C97.44,45.00 102.56,45.00 107.69,45.00 C112.82,45.00 117.95,45.00 123.08,45.00 C128.21,45.00 133.33,45.00 138.46,45.00 C143.59,45.00 148.72,45.00 153.85,45.00 C158.97,45.00 164.10,45.00 169.23,45.00 C174.36,45.00 179.49,45.00 184.62,45.00 C189.74,45.00 197.44,45.00 200.00,45.00" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    </svg>
+</div>
+                    </a>
+                            </div>
+
+            
+            <section class="dash-card" data-reveal>
+                <div class="dash-head flex-wrap">
+                    <div class="flex items-center gap-3">
+                        <span class="dash-icon bg-brand-50 text-brand-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+</svg>
+</span>
+                        <div>
+                            <h3 class="text-[15px] font-semibold text-zinc-900">Logbook activity</h3>
+                            <p class="text-xs text-zinc-500">Entries submitted and approved for each week of the semester</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-zinc-600">
+                        <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-brand-400"></span> Submitted</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-ukm-gold"></span> Approved</span>
+                    </div>
+                </div>
+                <div class="px-4 pb-3">
+                    <div class="flex h-[210px] gap-2">
+    
+    <div class="relative mb-6 w-6 shrink-0">
+                    <span class="absolute right-0 -translate-y-1/2 text-[11px] text-zinc-500" style="top: 0%">4</span>
+                    <span class="absolute right-0 -translate-y-1/2 text-[11px] text-zinc-500" style="top: 25%">3</span>
+                    <span class="absolute right-0 -translate-y-1/2 text-[11px] text-zinc-500" style="top: 50%">2</span>
+                    <span class="absolute right-0 -translate-y-1/2 text-[11px] text-zinc-500" style="top: 75%">1</span>
+                    <span class="absolute right-0 -translate-y-1/2 text-[11px] text-zinc-500" style="top: 100%">0</span>
+            </div>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+        <div class="relative flex-1">
+                            <div class="absolute inset-x-0 border-t border-dashed border-zinc-200" style="top: 0%"></div>
+                            <div class="absolute inset-x-0 border-t border-dashed border-zinc-200" style="top: 25%"></div>
+                            <div class="absolute inset-x-0 border-t border-dashed border-zinc-200" style="top: 50%"></div>
+                            <div class="absolute inset-x-0 border-t border-dashed border-zinc-200" style="top: 75%"></div>
+                            <div class="absolute inset-x-0 border-t border-dashed border-zinc-200" style="top: 100%"></div>
+            
+            <svg viewBox="0 0 1000 300" preserveAspectRatio="none" class="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+                <defs>
+                                            <linearGradient id="area-0" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#5583c9" stop-opacity="0.45" />
+                            <stop offset="1" stop-color="#5583c9" stop-opacity="0" />
+                        </linearGradient>
+                                            <linearGradient id="area-1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#f5b41a" stop-opacity="0.45" />
+                            <stop offset="1" stop-color="#f5b41a" stop-opacity="0" />
+                        </linearGradient>
+                                    </defs>
+                                                                                <path d="M0.00,225.00 C12.82,225.00 51.28,225.00 76.92,225.00 C102.56,225.00 128.21,225.00 153.85,225.00 C179.49,225.00 205.13,225.00 230.77,225.00 C256.41,225.00 282.05,212.50 307.69,225.00 C333.33,237.50 358.97,287.50 384.62,300.00 C410.26,300.00 435.90,300.00 461.54,300.00 C487.18,300.00 512.82,300.00 538.46,300.00 C564.10,300.00 589.74,300.00 615.38,300.00 C641.03,300.00 666.67,300.00 692.31,300.00 C717.95,300.00 743.59,300.00 769.23,300.00 C794.87,300.00 820.51,300.00 846.15,300.00 C871.79,300.00 897.44,300.00 923.08,300.00 C948.72,300.00 987.18,300.00 1000.00,300.00 L1000,300 L0,300 Z" fill="url(#area-0)" />
+                                        <path d="M0.00,225.00 C12.82,225.00 51.28,225.00 76.92,225.00 C102.56,225.00 128.21,225.00 153.85,225.00 C179.49,225.00 205.13,225.00 230.77,225.00 C256.41,225.00 282.05,212.50 307.69,225.00 C333.33,237.50 358.97,287.50 384.62,300.00 C410.26,300.00 435.90,300.00 461.54,300.00 C487.18,300.00 512.82,300.00 538.46,300.00 C564.10,300.00 589.74,300.00 615.38,300.00 C641.03,300.00 666.67,300.00 692.31,300.00 C717.95,300.00 743.59,300.00 769.23,300.00 C794.87,300.00 820.51,300.00 846.15,300.00 C871.79,300.00 897.44,300.00 923.08,300.00 C948.72,300.00 987.18,300.00 1000.00,300.00" fill="none" stroke="#5583c9" stroke-width="2.5"
+                           vector-effect="non-scaling-stroke" stroke-linecap="round" />
+                                                                            <path d="M0.00,225.00 C12.82,225.00 51.28,212.50 76.92,225.00 C102.56,237.50 128.21,300.00 153.85,300.00 C179.49,300.00 205.13,225.00 230.77,225.00 C256.41,225.00 282.05,287.50 307.69,300.00 C333.33,300.00 358.97,300.00 384.62,300.00 C410.26,300.00 435.90,300.00 461.54,300.00 C487.18,300.00 512.82,300.00 538.46,300.00 C564.10,300.00 589.74,300.00 615.38,300.00 C641.03,300.00 666.67,300.00 692.31,300.00 C717.95,300.00 743.59,300.00 769.23,300.00 C794.87,300.00 820.51,300.00 846.15,300.00 C871.79,300.00 897.44,300.00 923.08,300.00 C948.72,300.00 987.18,300.00 1000.00,300.00" fill="none" stroke="#f5b41a" stroke-width="2"
+                           stroke-dasharray="6 5"  vector-effect="non-scaling-stroke" stroke-linecap="round" />
+                            </svg>
+
+            
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 0%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 75%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 75%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(75% - 10px)">
+                        <p class="font-semibold">W1</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">1</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">1</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 7.6923076923077%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 75%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 75%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(75% - 10px)">
+                        <p class="font-semibold">W2</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">1</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">1</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 15.384615384615%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 75%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(75% - 10px)">
+                        <p class="font-semibold">W3</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">1</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">0</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 23.076923076923%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 75%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 75%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(75% - 10px)">
+                        <p class="font-semibold">W4</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">1</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">1</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 30.769230769231%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 75%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(75% - 10px)">
+                        <p class="font-semibold">W5</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">1</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">0</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 38.461538461538%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(100% - 10px)">
+                        <p class="font-semibold">W6</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">0</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">0</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 46.153846153846%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(100% - 10px)">
+                        <p class="font-semibold">W7</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">0</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">0</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 53.846153846154%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(100% - 10px)">
+                        <p class="font-semibold">W8</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">0</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">0</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 61.538461538462%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(100% - 10px)">
+                        <p class="font-semibold">W9</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">0</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">0</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 69.230769230769%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(100% - 10px)">
+                        <p class="font-semibold">W10</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">0</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">0</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 76.923076923077%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(100% - 10px)">
+                        <p class="font-semibold">W11</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">0</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">0</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 84.615384615385%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(100% - 10px)">
+                        <p class="font-semibold">W12</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">0</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">0</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 92.307692307692%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(100% - 10px)">
+                        <p class="font-semibold">W13</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">0</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">0</span></p>
+                                            </div>
+                </div>
+                            <div class="group absolute inset-y-0 w-8 -translate-x-1/2" style="left: 100%">
+                    <div class="absolute inset-y-0 left-1/2 border-l border-transparent transition group-hover:border-zinc-300"></div>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #5583c9"></span>
+                                            <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition group-hover:scale-150"
+                              style="top: 100%; background: #f5b41a"></span>
+                                                            <div class="chart-tip left-1/2 group-hover:opacity-100" style="top: calc(100% - 10px)">
+                        <p class="font-semibold">W14</p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #5583c9"></span>Submitted: <span class="font-semibold text-white">0</span></p>
+                                                    <p class="flex items-center gap-1.5 text-slate-300"><span class="h-2 w-2 rounded-full" style="background: #f5b41a"></span>Approved: <span class="font-semibold text-white">0</span></p>
+                                            </div>
+                </div>
+                    </div>
+
+        
+        <div class="relative mt-1.5 h-4.5">
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 0%">W1</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 7.6923076923077%">W2</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 15.384615384615%">W3</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 23.076923076923%">W4</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 30.769230769231%">W5</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 38.461538461538%">W6</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 46.153846153846%">W7</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 53.846153846154%">W8</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 61.538461538462%">W9</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 69.230769230769%">W10</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 76.923076923077%">W11</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 84.615384615385%">W12</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 92.307692307692%">W13</span>
+                            <span class="absolute -translate-x-1/2 text-[11px] whitespace-nowrap text-zinc-500" style="left: 100%">W14</span>
+                    </div>
+    </div>
+</div>
+                </div>
+                <dl class="mx-4 mb-4 grid grid-cols-2 divide-zinc-200 rounded-xl border border-zinc-200 bg-zinc-50/60 sm:grid-cols-4 sm:divide-x">
+                                            <div class="px-4 py-3">
+                            <dt class="text-xs text-zinc-500">Total entries</dt>
+                            <dd class="mt-0.5 text-lg font-bold text-zinc-900">5</dd>
+                            <dd class="text-xs text-zinc-500">of 14 weeks</dd>
+                        </div>
+                                            <div class="px-4 py-3">
+                            <dt class="text-xs text-zinc-500">Approval rate</dt>
+                            <dd class="mt-0.5 text-lg font-bold text-zinc-900">60%</dd>
+                            <dd class="text-xs text-zinc-500">3 approved</dd>
+                        </div>
+                                            <div class="px-4 py-3">
+                            <dt class="text-xs text-zinc-500">Avg. review time</dt>
+                            <dd class="mt-0.5 text-lg font-bold text-zinc-900">17.3 h</dd>
+                            <dd class="text-xs text-zinc-500">submit → signed</dd>
+                        </div>
+                                            <div class="px-4 py-3">
+                            <dt class="text-xs text-zinc-500">Overdue weeks</dt>
+                            <dd class="mt-0.5 text-lg font-bold text-zinc-900">0</dd>
+                            <dd class="text-xs text-zinc-500">none overdue</dd>
+                        </div>
+                                    </dl>
+            </section>
+        </div>
+
+        
+        <div class="flex flex-col gap-3.5">
+                            
+                <section class="dash-card" data-reveal>
+                    <div class="dash-head">
+                        <h3 class="dash-title"><span class="dash-icon bg-sky-50 text-sky-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+</svg>
+</span> Semester timeline</h3>
+                        <a href="report.html" class="dash-link">Print <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+</svg>
+</a>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <div class="grid grid-cols-7 gap-1.5">
+                                                                                            <a href="logbook-1.html"
+                                   title="Week 1: Approved"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 bg-emerald-500 text-white">1</a>
+                                                                                            <a href="logbook-2.html"
+                                   title="Week 2: Approved"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 bg-emerald-500 text-white">2</a>
+                                                                                            <a href="logbook-3.html"
+                                   title="Week 3: Pending review"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 bg-amber-400 text-ink-950">3</a>
+                                                                                            <a href="logbook-5.html"
+                                   title="Week 4: Approved"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 bg-emerald-500 text-white">4</a>
+                                                                                            <a href="logbook-6.html"
+                                   title="Week 5: Needs fixing"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 bg-orange-500 text-white">5</a>
+                                                                                            <a href="new-entry.html"
+                                   title="Week 6: Not logged"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 border-2 border-dashed border-ukm-gold text-ukm-gold">6</a>
+                                                                                            <a href="#"
+                                   title="Week 7: Not logged"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 pointer-events-none bg-zinc-100 text-zinc-400">7</a>
+                                                                                            <a href="#"
+                                   title="Week 8: Not logged"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 pointer-events-none bg-zinc-100 text-zinc-400">8</a>
+                                                                                            <a href="#"
+                                   title="Week 9: Not logged"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 pointer-events-none bg-zinc-100 text-zinc-400">9</a>
+                                                                                            <a href="#"
+                                   title="Week 10: Not logged"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 pointer-events-none bg-zinc-100 text-zinc-400">10</a>
+                                                                                            <a href="#"
+                                   title="Week 11: Not logged"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 pointer-events-none bg-zinc-100 text-zinc-400">11</a>
+                                                                                            <a href="#"
+                                   title="Week 12: Not logged"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 pointer-events-none bg-zinc-100 text-zinc-400">12</a>
+                                                                                            <a href="#"
+                                   title="Week 13: Not logged"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 pointer-events-none bg-zinc-100 text-zinc-400">13</a>
+                                                                                            <a href="#"
+                                   title="Week 14: Not logged"
+                                   class="flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition hover:-translate-y-0.5 pointer-events-none bg-zinc-100 text-zinc-400">14</a>
+                                                    </div>
+                        <div class="mt-3 rounded-xl bg-zinc-50 p-3">
+                            <p class="text-xs text-zinc-500">Your supervisor</p>
+                            <div class="mt-1.5 flex items-center gap-2.5">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">DA</span>
+                                <div class="min-w-0">
+                                    <p class="truncate text-sm font-semibold text-zinc-900">Dr. Aisyah Rahman</p>
+                                    <p class="truncate text-xs text-zinc-500">aisyah.rahman@example.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            
+            
+            
+            <section class="dash-card flex min-h-56 flex-1 flex-col" data-reveal>
+                <div class="dash-head">
+                    <h3 class="dash-title"><span class="dash-icon bg-brand-50 text-brand-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+</svg>
+</span> Recent activity</h3>
+                </div>
+                <ul class="flex flex-1 flex-col divide-y divide-zinc-100 px-4 pb-2">
+                                                                    <li>
+                            <a href="#" data-demo-off class="flex items-center gap-3 py-2.5 transition hover:opacity-90">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+</svg>
+</span>
+                                <span class="min-w-0 flex-1 text-sm leading-snug font-semibold text-zinc-900">Week 4 was approved and signed.</span>
+                                <span class="shrink-0 text-xs text-zinc-500">3h ago</span>
+                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="#" data-demo-off class="flex items-center gap-3 py-2.5 transition hover:opacity-90">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-500 text-white"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+</svg>
+</span>
+                                <span class="min-w-0 flex-1 text-sm leading-snug font-semibold text-zinc-900">Week 5 was sent back. Please read the comment and fix it.</span>
+                                <span class="shrink-0 text-xs text-zinc-500">23h ago</span>
+                            </a>
+                        </li>
+                                    </ul>
+            </section>
+
+            
+                                            <section class="dash-card" data-reveal>
+                    <div class="dash-head">
+                        <h3 class="dash-title"><span class="dash-icon bg-brand-50 text-brand-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+</svg>
+</span> Upcoming deadlines</h3>
+                    </div>
+                    <ul class="divide-y divide-zinc-100 px-4 pb-2">
+                                                                                <li class="flex items-center gap-3 py-2.5">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold bg-zinc-100 text-zinc-700">5</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block text-sm font-semibold text-zinc-900">Week 5</span>
+                                    <span class="block text-xs text-zinc-500">Due Wed, 9 Dec</span>
+                                </span>
+                                                                    <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">Logged</span>
+                                                            </li>
+                                                                                <li class="flex items-center gap-3 py-2.5">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold bg-brand-600 text-white">6</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block text-sm font-semibold text-zinc-900">Week 6</span>
+                                    <span class="block text-xs text-zinc-500">Due Wed, 16 Dec</span>
+                                </span>
+                                                                    <span class="shrink-0 text-xs text-zinc-500">in 1 week</span>
+                                                            </li>
+                                                                                <li class="flex items-center gap-3 py-2.5">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold bg-zinc-100 text-zinc-700">7</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block text-sm font-semibold text-zinc-900">Week 7</span>
+                                    <span class="block text-xs text-zinc-500">Due Wed, 23 Dec</span>
+                                </span>
+                                                                    <span class="shrink-0 text-xs text-zinc-500">in 2 weeks</span>
+                                                            </li>
+                                                                                <li class="flex items-center gap-3 py-2.5">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold bg-zinc-100 text-zinc-700">8</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block text-sm font-semibold text-zinc-900">Week 8</span>
+                                    <span class="block text-xs text-zinc-500">Due Wed, 30 Dec</span>
+                                </span>
+                                                                    <span class="shrink-0 text-xs text-zinc-500">in 3 weeks</span>
+                                                            </li>
+                                            </ul>
+                </section>
+                    </div>
+    </div>
+
+    
+    <div class="mt-3.5 grid gap-3.5 lg:grid-cols-2 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_330px]">
+        
+        <section class="dash-card overflow-hidden lg:col-span-2 xl:col-span-1" data-reveal>
+            <div class="dash-head">
+                <h3 class="dash-title"><span class="dash-icon bg-brand-50 text-brand-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+</svg>
+</span> Recent entries</h3>
+                <a href="logbooks.html" class="dash-link">View all <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+</svg>
+</a>
+            </div>
+            <div class="overflow-x-auto px-4 pb-4">
+                <table class="w-full table-fixed text-sm">
+                    <thead class="text-left text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
+                        <tr class="border-b border-zinc-200">
+                            <th class="w-14 py-2 pr-3">Week</th>
+                            <th class="py-2 pr-3">Progress</th>
+                            <th class="hidden w-20 py-2 pr-3 sm:table-cell">Date</th>
+                            <th class="w-28 py-2 text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-100">
+                                                    <tr class="cursor-pointer transition hover:bg-zinc-50" onclick="location.href='logbook-6.html'">
+                                <td class="py-2.5 pr-3">
+                                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-sm font-bold text-zinc-900 ring-1 ring-zinc-200">5</span>
+                                </td>
+                                <td class="py-2.5 pr-3">
+                                    <a href="logbook-6.html" class="block truncate font-medium text-zinc-900 hover:text-brand-600">Started the weekly entry form and the signature pad.</a>
+                                    <p class="truncate text-xs text-zinc-500">Updated 3 days ago</p>
+                                </td>
+                                <td class="hidden py-2.5 pr-3 whitespace-nowrap text-zinc-600 sm:table-cell">4 Dec</td>
+                                <td class="py-2.5 text-right"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-orange-50 text-orange-700 ring-orange-600/20">
+    <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span> Needs fixing
+</span>
+</td>
+                            </tr>
+                                                    <tr class="cursor-pointer transition hover:bg-zinc-50" onclick="location.href='logbook-5.html'">
+                                <td class="py-2.5 pr-3">
+                                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-sm font-bold text-zinc-900 ring-1 ring-zinc-200">4</span>
+                                </td>
+                                <td class="py-2.5 pr-3">
+                                    <a href="logbook-5.html" class="block truncate font-medium text-zinc-900 hover:text-brand-600">Built the login page and role-based access for students and supervisor...</a>
+                                    <p class="truncate text-xs text-zinc-500">Updated 1 week ago</p>
+                                </td>
+                                <td class="hidden py-2.5 pr-3 whitespace-nowrap text-zinc-600 sm:table-cell">27 Nov</td>
+                                <td class="py-2.5 text-right"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">
+    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Approved
+</span>
+</td>
+                            </tr>
+                                                    <tr class="cursor-pointer transition hover:bg-zinc-50" onclick="location.href='logbook-3.html'">
+                                <td class="py-2.5 pr-3">
+                                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-sm font-bold text-zinc-900 ring-1 ring-zinc-200">3</span>
+                                </td>
+                                <td class="py-2.5 pr-3">
+                                    <a href="logbook-3.html" class="block truncate font-medium text-zinc-900 hover:text-brand-600">Presented the ERD. Supervisor suggested merging the student and superv...</a>
+                                    <p class="truncate text-xs text-zinc-500">Updated 2 weeks ago</p>
+                                </td>
+                                <td class="hidden py-2.5 pr-3 whitespace-nowrap text-zinc-600 sm:table-cell">20 Nov</td>
+                                <td class="py-2.5 text-right"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-amber-50 text-amber-700 ring-amber-600/20">
+    <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span> Pending
+</span>
+</td>
+                            </tr>
+                                                    <tr class="cursor-pointer transition hover:bg-zinc-50" onclick="location.href='logbook-2.html'">
+                                <td class="py-2.5 pr-3">
+                                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-sm font-bold text-zinc-900 ring-1 ring-zinc-200">2</span>
+                                </td>
+                                <td class="py-2.5 pr-3">
+                                    <a href="logbook-2.html" class="block truncate font-medium text-zinc-900 hover:text-brand-600">Reviewed the use-case diagram with supervisor; agreed on two user role...</a>
+                                    <p class="truncate text-xs text-zinc-500">Updated 3 weeks ago</p>
+                                </td>
+                                <td class="hidden py-2.5 pr-3 whitespace-nowrap text-zinc-600 sm:table-cell">13 Nov</td>
+                                <td class="py-2.5 text-right"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">
+    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Approved
+</span>
+</td>
+                            </tr>
+                                                    <tr class="cursor-pointer transition hover:bg-zinc-50" onclick="location.href='logbook-1.html'">
+                                <td class="py-2.5 pr-3">
+                                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-sm font-bold text-zinc-900 ring-1 ring-zinc-200">1</span>
+                                </td>
+                                <td class="py-2.5 pr-3">
+                                    <a href="logbook-1.html" class="block truncate font-medium text-zinc-900 hover:text-brand-600">Set up the project repository and drafted the system requirements.</a>
+                                    <p class="truncate text-xs text-zinc-500">Updated 1 month ago</p>
+                                </td>
+                                <td class="hidden py-2.5 pr-3 whitespace-nowrap text-zinc-600 sm:table-cell">6 Nov</td>
+                                <td class="py-2.5 text-right"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">
+    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Approved
+</span>
+</td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+        </section>
+
+        
+        <section class="dash-card" data-reveal>
+            <div class="dash-head">
+                <h3 class="dash-title"><span class="dash-icon bg-emerald-50 text-emerald-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+</svg>
+</span> Status breakdown</h3>
+            </div>
+            <div class="flex flex-col items-center gap-3.5 px-4 pb-4">
+                <div class="relative h-24 w-24 shrink-0">
+                    <svg viewBox="0 0 36 36" class="h-24 w-24 -rotate-90">
+                        <circle cx="18" cy="18" r="15.9155" fill="none" stroke="currentColor" stroke-width="4.5" class="text-zinc-100" />
+                                                                                                                                            <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#34d399" stroke-width="4.5"
+                                        stroke-dasharray="20.828571428571 79.171428571429" stroke-dashoffset="0"><title>Approved: 3</title></circle>
+                                                                                                                                                                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#f5b41a" stroke-width="4.5"
+                                        stroke-dasharray="6.5428571428571 93.457142857143" stroke-dashoffset="-21.428571428571"><title>Pending: 1</title></circle>
+                                                                                                                                                                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#fb923c" stroke-width="4.5"
+                                        stroke-dasharray="6.5428571428571 93.457142857143" stroke-dashoffset="-28.571428571429"><title>Needs fixing: 1</title></circle>
+                                                                                                                                                                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#64748b" stroke-width="4.5"
+                                        stroke-dasharray="63.685714285714 36.314285714286" stroke-dashoffset="-35.714285714286"><title>Not logged: 9</title></circle>
+                                                                                                        </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span class="text-xl font-bold text-zinc-900">5</span>
+                        <span class="text-[10px] text-zinc-500">entries</span>
+                    </div>
+                </div>
+                <ul class="w-full space-y-1.5 text-sm">
+                                            <li class="flex items-center gap-2">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background: #34d399"></span>
+                            <span class="min-w-0 flex-1 truncate text-zinc-600">Approved</span>
+                            <span class="font-semibold text-zinc-900">21%</span>
+                        </li>
+                                            <li class="flex items-center gap-2">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background: #f5b41a"></span>
+                            <span class="min-w-0 flex-1 truncate text-zinc-600">Pending</span>
+                            <span class="font-semibold text-zinc-900">7%</span>
+                        </li>
+                                            <li class="flex items-center gap-2">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background: #fb923c"></span>
+                            <span class="min-w-0 flex-1 truncate text-zinc-600">Needs fixing</span>
+                            <span class="font-semibold text-zinc-900">7%</span>
+                        </li>
+                                            <li class="flex items-center gap-2">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background: #64748b"></span>
+                            <span class="min-w-0 flex-1 truncate text-zinc-600">Not logged</span>
+                            <span class="font-semibold text-zinc-900">64%</span>
+                        </li>
+                                    </ul>
+            </div>
+        </section>
+
+        
+        <section class="dash-card" data-reveal>
+            <div class="dash-head">
+                <h3 class="dash-title">
+                    <span class="dash-icon bg-amber-50 text-amber-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+</svg>
+</span>
+                    Comments
+                </h3>
+                <a href="logbooks.html" class="dash-link">View all <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+</svg>
+</a>
+            </div>
+            <ul class="divide-y divide-zinc-100 px-4 pb-2">
+                                    <li>
+                        <a href="logbook-6.html" class="flex items-center gap-3 py-2.5 transition hover:opacity-90">
+                                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-sm font-bold text-zinc-900 ring-1 ring-zinc-200">5</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block truncate text-sm text-zinc-700">Please explain how you will fix the blurry signature on phones.</span>
+                                    <span class="mt-0.5 block"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-orange-50 text-orange-700 ring-orange-600/20">
+    <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span> Needs fixing
+</span>
+</span>
+                                </span>
+                                                    </a>
+                    </li>
+                                    <li>
+                        <a href="logbook-5.html" class="flex items-center gap-3 py-2.5 transition hover:opacity-90">
+                                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-sm font-bold text-zinc-900 ring-1 ring-zinc-200">4</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block truncate text-sm text-zinc-700">Clear progress. Well done.</span>
+                                    <span class="mt-0.5 block"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">
+    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Approved
+</span>
+</span>
+                                </span>
+                                                    </a>
+                    </li>
+                                    <li>
+                        <a href="logbook-2.html" class="flex items-center gap-3 py-2.5 transition hover:opacity-90">
+                                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-sm font-bold text-zinc-900 ring-1 ring-zinc-200">2</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block truncate text-sm text-zinc-700">Good progress. Keep it up.</span>
+                                    <span class="mt-0.5 block"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">
+    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Approved
+</span>
+</span>
+                                </span>
+                                                    </a>
+                    </li>
+                                    <li>
+                        <a href="logbook-1.html" class="flex items-center gap-3 py-2.5 transition hover:opacity-90">
+                                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-sm font-bold text-zinc-900 ring-1 ring-zinc-200">1</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block truncate text-sm text-zinc-700">Good progress. Keep it up.</span>
+                                    <span class="mt-0.5 block"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">
+    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Approved
+</span>
+</span>
+                                </span>
+                                                    </a>
+                    </li>
+                            </ul>
+        </section>
+    </div>
+    </main>
+
+    <footer class="mx-auto max-w-[1500px] px-4 pb-3 sm:px-6 lg:px-7">
+        <div class="border-t border-zinc-200 pt-3 text-center text-xs text-zinc-500">
+            <p>&copy; 2026 Digital LogBook+ · Universiti Kebangsaan Malaysia</p>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

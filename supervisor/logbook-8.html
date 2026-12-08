@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" class="app-bg h-full">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 2 · Digital LogBook+</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
+    <link rel="preload" as="style" href="../build/assets/app-BUcF9c-j.css" /><link rel="modulepreload" as="script" href="../build/assets/app-N12f5xCG.js" /><link rel="stylesheet" href="../build/assets/app-BUcF9c-j.css" /><script type="module" src="../build/assets/app-N12f5xCG.js"></script><link rel="stylesheet" href="../demo.css"><script src="../demo.js" defer></script>
+</head>
+<body class="app-bg h-full font-sans text-zinc-900 antialiased">
+
+
+<div data-sidebar-backdrop data-sidebar-toggle class="fixed inset-0 z-30 hidden bg-zinc-950/60 backdrop-blur-sm lg:hidden"></div>
+
+
+<aside data-sidebar class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col app-sidebar transition-transform duration-300 ease-(--ease-out-soft) lg:translate-x-0">
+    
+
+    <a href="dashboard.html" class="group relative flex items-center gap-3 px-5 pt-6 pb-5">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 ring-1 ring-zinc-200">
+            <img src="../images/ukm.png" alt="UKM" class="h-full w-full object-contain">
+        </span>
+        <span class="min-w-0 leading-tight">
+            <span class="block text-[14px] font-bold tracking-tight text-zinc-900">Digital LogBook<span class="text-ukm-gold">+</span></span>
+            <span class="mt-0.5 block text-[10.5px] whitespace-nowrap text-zinc-500">Universiti Kebangsaan Malaysia</span>
+        </span>
+    </a>
+
+    <div class="mx-5 border-t border-zinc-200"></div>
+
+    <nav class="relative flex-1 overflow-y-auto px-5 pb-5">
+        <p class="nav-section">Main menu</p>
+        <div class="space-y-1">
+            <a href="dashboard.html" class="nav-link">
+                <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955a1.126 1.126 0 0 1 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+</svg>
+ Dashboard
+            </a>
+            <a href="logbooks.html" class="nav-link active">
+                <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+</svg>
+ Student Logbooks
+            </a>
+                            <a href="students.html" class="nav-link">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+</svg>
+ Students
+                </a>
+                                        <a href="reports.html" class="nav-link">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+</svg>
+ Reports
+                </a>
+                    </div>
+
+    </nav>
+
+    
+    <div class="relative p-4">
+        <details class="group/account relative" data-dropdown>
+            <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl bg-zinc-50 p-3 ring-1 ring-zinc-200 transition duration-200 hover:bg-brand-50 group-open/account:bg-brand-50 group-open/account:ring-brand-200 [&::-webkit-details-marker]:hidden" aria-label="Account menu">
+                <span class="relative shrink-0">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">DA</span>
+                    <span class="absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+                </span>
+                <span class="min-w-0 flex-1">
+                    <span class="block truncate text-sm font-semibold text-zinc-900">Dr. Aisyah Rahman</span>
+                    <span class="block truncate text-xs text-zinc-500">Supervisor · dr.aisyah</span>
+                </span>
+                <svg class="h-4 w-4 shrink-0 text-zinc-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+</svg>
+            </summary>
+
+            <div class="absolute inset-x-0 bottom-full z-50 mb-2 animate-scale-in overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-[0_16px_40px_-12px_rgba(16,24,40,0.25)]">
+                <div class="flex items-center gap-3 border-b border-zinc-100 bg-brand-50/60 px-4 py-3.5">
+                    <span class="relative shrink-0">
+                        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">DA</span>
+                        <span class="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+                    </span>
+                    <span class="min-w-0">
+                        <span class="block truncate text-sm font-semibold text-zinc-900">Dr. Aisyah Rahman</span>
+                        <span class="block truncate text-xs text-zinc-500">aisyah.rahman@example.com</span>
+                        <span class="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Signed in</span>
+                    </span>
+                </div>
+                <nav class="p-1.5 text-sm" aria-label="Account">
+                    <a href="profile.html" class="flex items-center gap-3 rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900">
+                        <svg class="h-[18px] w-[18px] text-zinc-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+</svg>
+ View profile
+                    </a>
+                                            <a href="reports.html" class="flex items-center gap-3 rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900">
+                            <svg class="h-[18px] w-[18px] text-zinc-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+</svg>
+ Progress reports
+                        </a>
+                                        <a href="profile.html#password" class="flex items-center gap-3 rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900">
+                        <svg class="h-[18px] w-[18px] text-zinc-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z" />
+</svg>
+ Change password
+                    </a>
+                    <div class="my-1.5 border-t border-zinc-100"></div>
+                    <form method="POST" action="../index.html" data-demo-logout data-confirm="You will need to sign in again to access your logbook." data-confirm-title="Log out?" data-confirm-button="Yes, log out" data-confirm-icon="question">
+                                                <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-medium text-red-600 transition hover:bg-red-50">
+                            <svg class="h-[18px] w-[18px]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+</svg>
+ Log out
+                        </button>
+                    </form>
+                </nav>
+            </div>
+        </details>
+    </div>
+</aside>
+
+<div class="lg:pl-64">
+    
+    <header data-topbar class="app-topbar sticky top-0 z-20 border-b backdrop-blur-md transition-shadow duration-300">
+                <div class="mx-auto flex h-16 max-w-[1500px] items-center gap-3 px-4 sm:px-6 lg:px-7">
+            <button type="button" data-sidebar-toggle class="icon-btn -ml-1 lg:hidden" aria-label="Open menu">
+                <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+</svg>
+            </button>
+
+            <div class="min-w-0 flex-1 animate-fade-in">
+                <nav aria-label="Breadcrumb" class="flex items-center gap-1 text-[11px] font-medium text-zinc-400">
+                    <a href="dashboard.html" class="inline-flex items-center gap-1 transition hover:text-brand-600">
+                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955a1.126 1.126 0 0 1 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+</svg>
+ Home
+                    </a>
+                                            <svg class="h-3 w-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+</svg>
+                        <a href="logbooks.html" class="truncate transition hover:text-brand-600">Student Logbooks</a>
+                                    </nav>
+                <div class="flex min-w-0 items-baseline gap-2.5">
+                    <h1 class="shrink-0 truncate text-lg leading-tight font-bold tracking-tight text-zinc-900">Week 2</h1>
+                                            <span class="hidden h-1 w-1 shrink-0 translate-y-[-3px] rounded-full bg-zinc-300 lg:block"></span>
+                        <p class="hidden truncate text-sm text-zinc-500 lg:block">Siti Nur Aisyah Kamal · Friday, 13 November 2026</p>
+                                    </div>
+            </div>
+
+            
+            <form method="GET" action="#" class="relative hidden w-72 shrink-0 md:block" role="search">
+                <svg class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+</svg>
+                <input type="search" name="q" value="" data-global-search
+                       placeholder="Search entries… (Ctrl+K)" aria-label="Search logbook entries"
+                       class="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2.5 pr-3 pl-10 text-sm text-zinc-900 transition placeholder:text-zinc-400 focus:border-brand-500 focus:bg-white focus:outline-none">
+            </form>
+
+            <span class="hidden shrink-0 items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-medium text-zinc-600 xl:inline-flex">
+                <svg class="h-3.5 w-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+</svg>
+ Tue, 8 Dec 2026
+            </span>
+
+            
+                        <details class="group relative shrink-0" data-dropdown>
+                <summary class="icon-btn relative flex cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden" aria-label="Notifications">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+</svg>
+                                            <span class="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ukm-red px-1 text-[10px] font-bold text-white ring-2 ring-white">2</span>
+                                    </summary>
+                <div class="absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] origin-top-right animate-scale-in overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_20px_40px_-12px_rgba(16,24,40,0.25)]">
+                    <div class="flex items-center justify-between border-b border-zinc-100 px-4 py-3">
+                        <p class="text-sm font-semibold">Notifications</p>
+                                                    <form method="POST" action="#">
+                                                                <button type="submit" class="text-xs font-semibold text-brand-600 hover:text-brand-800">Mark all read</button>
+                            </form>
+                                            </div>
+                    <ul class="max-h-96 divide-y divide-zinc-100 overflow-y-auto">
+                                                                                <li>
+                                <a href="#" data-demo-off class="flex gap-3 px-4 py-3 text-sm transition hover:bg-zinc-50 bg-brand-50/40">
+                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+</svg>
+</span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block leading-snug font-semibold text-zinc-900">Siti Nur Aisyah Kamal submitted week 5.</span>
+                                        <span class="mt-0.5 block text-xs text-zinc-400">3 hours ago</span>
+                                    </span>
+                                                                            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-600"></span>
+                                                                    </a>
+                            </li>
+                                                                                <li>
+                                <a href="#" data-demo-off class="flex gap-3 px-4 py-3 text-sm transition hover:bg-zinc-50 bg-brand-50/40">
+                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+</svg>
+</span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block leading-snug font-semibold text-zinc-900">Muhamad Amirul Aiman submitted week 5.</span>
+                                        <span class="mt-0.5 block text-xs text-zinc-400">23 hours ago</span>
+                                    </span>
+                                                                            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-600"></span>
+                                                                    </a>
+                            </li>
+                                            </ul>
+                </div>
+            </details>
+
+                            <div class="flex shrink-0 items-center gap-2 [&_.btn]:px-3.5 [&_.btn]:py-2"><a href="logbooks.html" class="btn btn-secondary"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+</svg>
+ <span class="hidden sm:inline">All entries</span></a>
+        <button type="button" onclick="window.print()" class="btn btn-secondary hidden sm:inline-flex"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z" />
+</svg>
+ Print</button></div>
+                    </div>
+    </header>
+
+    <main class="mx-auto max-w-[1500px] px-4 pt-6 pb-4 sm:px-6 lg:px-7 lg:pt-7">
+                <div class="grid gap-5 lg:grid-cols-3">
+        
+        <article class="card animate-fade-up overflow-hidden lg:col-span-2">
+            <div class="relative overflow-hidden border-b border-zinc-100 bg-gradient-to-br from-brand-50/60 to-white px-6 py-5">
+                <div class="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-ukm-gold/15 blur-2xl"></div>
+                <div class="relative flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <span class="flex h-14 w-14 flex-col items-center justify-center rounded-2xl bg-brand-600 leading-none text-white shadow-lg shadow-brand-600/25">
+                            <span class="text-[10px] font-semibold tracking-wider uppercase opacity-80">Week</span>
+                            <span class="mt-0.5 text-2xl font-bold">2</span>
+                        </span>
+                        <div>
+                            <h2 class="text-lg font-bold">Log Book Mingguan</h2>
+                            <p class="mt-0.5 flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+</svg>
+ Friday, 13 November 2026</p>
+                            <p class="mt-0.5 flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+</svg>
+ Face to face · 10:00 am · 30 min · Bilik Perbincangan 2</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5"> <span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">
+    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Approved
+</span>
+</div>
+                </div>
+            </div>
+
+            <dl class="divide-y divide-zinc-100" data-reveal-group>
+                                    <div class="flex gap-4 px-6 py-5 transition-colors hover:bg-zinc-50/60" data-reveal>
+                        <span class="card-icon bg-brand-50 text-brand-600"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+</svg>
+</span>
+                        <div class="min-w-0 flex-1">
+                            <dt class="text-sm font-semibold text-zinc-900">Kemajuan / Perkara Dibincang <span class="font-normal text-zinc-400">· Progress &amp; matters discussed</span></dt>
+                            <dd class="mt-1.5 leading-relaxed whitespace-pre-line text-zinc-700">Interviewed the sports centre staff about the current booking process.</dd>
+                        </div>
+                    </div>
+                                    <div class="flex gap-4 px-6 py-5 transition-colors hover:bg-zinc-50/60" data-reveal>
+                        <span class="card-icon bg-sky-50 text-sky-600"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+</svg>
+</span>
+                        <div class="min-w-0 flex-1">
+                            <dt class="text-sm font-semibold text-zinc-900">Status Semasa <span class="font-normal text-zinc-400">· Current status</span></dt>
+                            <dd class="mt-1.5 leading-relaxed whitespace-pre-line text-zinc-700">Requirements list drafted from the interview.</dd>
+                        </div>
+                    </div>
+                                    <div class="flex gap-4 px-6 py-5 transition-colors hover:bg-zinc-50/60" data-reveal>
+                        <span class="card-icon bg-amber-50 text-amber-600"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+</svg>
+</span>
+                        <div class="min-w-0 flex-1">
+                            <dt class="text-sm font-semibold text-zinc-900">Masalah <span class="font-normal text-zinc-400">· Problems</span></dt>
+                            <dd class="mt-1.5 leading-relaxed whitespace-pre-line text-zinc-700">Staff use a paper book, so past data is limited.</dd>
+                        </div>
+                    </div>
+                                    <div class="flex gap-4 px-6 py-5 transition-colors hover:bg-zinc-50/60" data-reveal>
+                        <span class="card-icon bg-emerald-50 text-emerald-600"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5" />
+</svg>
+</span>
+                        <div class="min-w-0 flex-1">
+                            <dt class="text-sm font-semibold text-zinc-900">Tugasan Minggu Hadapan <span class="font-normal text-zinc-400">· Next week&#039;s task</span></dt>
+                            <dd class="mt-1.5 leading-relaxed whitespace-pre-line text-zinc-700">Draw the use-case diagram and first sketches.</dd>
+                        </div>
+                    </div>
+                            </dl>
+
+            
+            
+            <div class="grid border-t border-zinc-100 sm:grid-cols-2 sm:divide-x sm:divide-zinc-100">
+                <div class="px-6 py-5">
+                    <p class="text-xs font-semibold tracking-[0.08em] text-zinc-500 uppercase">Tandatangan Pelajar</p>
+                                            <img src="data:image/png;base64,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" alt="Student signature" class="mt-2 h-16 w-full object-contain object-left">
+                                        <p class="border-t border-dashed border-zinc-300 pt-1.5 text-xs text-zinc-500">Siti Nur Aisyah Kamal · 13 Nov 2026</p>
+                </div>
+                <div class="px-6 py-5">
+                    <p class="text-xs font-semibold tracking-[0.08em] text-zinc-500 uppercase">Tandatangan Penyelia</p>
+                                            <img src="data:image/png;base64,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" alt="Supervisor signature" class="mt-2 h-16 w-full object-contain object-left">
+                                        <p class="border-t border-dashed border-zinc-300 pt-1.5 text-xs text-zinc-500">Dr. Aisyah Rahman · 14 Nov 2026</p>
+                </div>
+            </div>
+        </article>
+
+        
+        <aside class="space-y-5 print:hidden" data-reveal-group>
+            
+            <section class="card p-5" data-reveal>
+                <div class="flex items-center gap-3">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-sm font-bold text-white">SN</span>
+                    <div class="min-w-0">
+                        <p class="truncate font-semibold">Siti Nur Aisyah Kamal</p>
+                        <p class="text-sm text-zinc-500">A192915 · Semester 1 2026/2027</p>
+                                                    <p class="mt-0.5 text-xs text-zinc-500">FYP 1 · Mobile app for booking UKM sports facilities</p>
+                                            </div>
+                </div>
+
+                <ol class="mt-4 space-y-3.5 border-t border-zinc-100 pt-4 text-sm">
+                    <li class="flex gap-3">
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+</svg>
+</span>
+                        <div>
+                            <p class="font-medium">Submitted &amp; signed by student</p>
+                            <p class="text-xs text-zinc-500">13 Nov 2026, 4:20 pm</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3">
+                                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+</svg>
+</span>
+                            <div>
+                                <p class="font-medium">Approved by Dr. Aisyah Rahman</p>
+                                <p class="text-xs text-zinc-500">14 Nov 2026, 9:40 am</p>
+                            </div>
+                                            </li>
+                </ol>
+            </section>
+
+            
+            <section class="card overflow-hidden" data-reveal>
+                <div class="card-header px-5 py-4">
+                    <span class="card-icon bg-emerald-50 text-emerald-600"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+</svg>
+</span>
+                    <div>
+                        <h3 class="font-semibold">Supervisor review</h3>
+                        <p class="text-xs text-zinc-500">Komen, kelulusan &amp; tandatangan</p>
+                    </div>
+                </div>
+
+                                    <form method="POST" action="#" class="space-y-4 p-5">
+                         <input type="hidden" name="_method" value="PUT">
+                        <div >
+    <label for="supervisor_comment" class="label">Komen (Comment)</label>
+    <textarea id="supervisor_comment" name="supervisor_comment" rows="4" required placeholder="Feedback for the student…"
+                                      class="input">Good. Keep going.</textarea>
+    </div>
+
+                        <div data-signature-pad data-empty-message="Please sign in the signature box before approving this entry."
+      data-required-for="approve"       >
+    <div class="mb-1.5 flex items-center justify-between">
+        <span class="label mb-0">Tandatangan (Signature)</span>
+        <button type="button" data-signature-clear class="rounded-md px-2 py-1 text-xs font-medium text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900">Clear</button>
+    </div>
+    <canvas class="h-36 w-full cursor-crosshair touch-none rounded-xl border-2 border-dashed border-zinc-300 bg-zinc-50 transition hover:border-brand-400 hover:bg-white"></canvas>
+    <input type="hidden" name="supervisor_signature">
+            <p class="mt-1.5 text-xs text-zinc-500">Needed to approve. Not needed to send back.</p>
+    </div>
+
+                                                    <p class="rounded-xl bg-zinc-50 px-4 py-3 text-xs text-zinc-500">Signed on 14 Nov 2026, 9:40 am. Sign again to update the review, or send it back to unlock it for the student.</p>
+                        
+                        <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                            <button type="submit" name="decision" value="revision" class="btn bg-white text-orange-700 ring-1 ring-orange-200 ring-inset hover:bg-orange-50 focus:ring-orange-500/20"
+                                    data-confirm="Week 2 goes back to Siti Nur Aisyah Kamal with your comment so they can fix it and send it again." data-confirm-title="Send back for revision?" data-confirm-button="Send back" data-confirm-icon="question">
+                                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+</svg>
+ Send back
+                            </button>
+                            <button type="submit" name="decision" value="approve" class="btn btn-primary"
+                                    data-confirm="Week 2 of Siti Nur Aisyah Kamal will be approved, signed and locked from further edits." data-confirm-title="Approve &amp; sign?" data-confirm-button="Approve &amp; sign">
+                                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+</svg>
+ Update
+                            </button>
+                        </div>
+                    </form>
+                            </section>
+
+            
+            <section class="card overflow-hidden" data-reveal>
+                <div class="card-header px-5 py-4">
+                    <span class="card-icon bg-zinc-100 text-zinc-600"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+</svg>
+</span>
+                    <div>
+                        <h3 class="font-semibold">History</h3>
+                        <p class="text-xs text-zinc-500">Every change to this entry</p>
+                    </div>
+                </div>
+                <ol class="max-h-96 space-y-3 overflow-y-auto px-5 py-4 text-sm">
+                                            <li class="relative border-l-2 border-zinc-200 pl-4">
+                            <span class="absolute top-1 -left-[5px] h-2 w-2 rounded-full bg-brand-500"></span>
+                            <p class="font-medium text-zinc-900">Submitted and signed</p>
+                            <p class="text-xs text-zinc-500">Siti Nur Aisyah Kamal · 13 Nov 2026, 4:20 pm</p>
+                                                                                </li>
+                                            <li class="relative border-l-2 border-zinc-200 pl-4">
+                            <span class="absolute top-1 -left-[5px] h-2 w-2 rounded-full bg-emerald-500"></span>
+                            <p class="font-medium text-zinc-900">Approved and signed</p>
+                            <p class="text-xs text-zinc-500">Dr. Aisyah Rahman · 14 Nov 2026, 9:40 am</p>
+                                                            <p class="mt-1 text-xs whitespace-pre-line text-zinc-600">Good. Keep going.</p>
+                                                                                </li>
+                                    </ol>
+            </section>
+
+                    </aside>
+    </div>
+    </main>
+
+    <footer class="mx-auto max-w-[1500px] px-4 pb-3 sm:px-6 lg:px-7">
+        <div class="border-t border-zinc-200 pt-3 text-center text-xs text-zinc-500">
+            <p>&copy; 2026 Digital LogBook+ · Universiti Kebangsaan Malaysia</p>
+        </div>
+    </footer>
+</div>
+</body>
+</html>
