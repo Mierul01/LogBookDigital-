@@ -49,7 +49,8 @@
         .top-note { color: #c9d6ea; font-size: 13px; text-align: right; }
 
         /* Hero: dark navy band so the headline stands out */
-        .hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; }
+        .hero { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--navy); color: #fff; }
+        .hero-body { flex: 1; }
         .hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(900px 500px at 85% 20%, rgba(29, 79, 156, 0.55), transparent 70%); }
         .hero-body { position: relative; z-index: 1; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; padding: 36px 0 64px; }
         h1 { margin: 0; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.025em; }
