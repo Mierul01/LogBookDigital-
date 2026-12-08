@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -13,17 +12,17 @@ use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
- * The coordinator adds many accounts at once from a CSV file (Excel: File > Save As > CSV UTF-8).
+ * A supervisor adds many of their students at once from a CSV file (Excel: File > Save As > CSV UTF-8).
  */
-class ImportController extends Controller
+class StudentImportController extends Controller
 {
-    private const COLUMNS = ['username', 'name', 'email', 'role', 'supervisor', 'password'];
+    private const COLUMNS = ['username', 'name', 'email', 'password'];
 
     private const MAX_ROWS = 2000;
 
     public function create(): View
     {
-        return view('admin.import', ['results' => null]);
+        return view('students.import', ['results' => null]);
     }
 
     /** An example file with the right columns. */
@@ -33,10 +32,10 @@ class ImportController extends Controller
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
             fputcsv($out, self::COLUMNS);
-            fputcsv($out, ['A192920', 'Siti Aminah binti Ali', 'a192920@siswa.ukm.edu.my', 'student', 'dr.aisyah', '']);
-            fputcsv($out, ['dr.lee', 'Dr. Lee Chong Wei', 'lee@ukm.edu.my', 'supervisor', '', '']);
+            fputcsv($out, ['A192920', 'Siti Aminah binti Ali', 'a192920@siswa.ukm.edu.my', '']);
+            fputcsv($out, ['A192921', 'Tan Mei Ling', '', '']);
             fclose($out);
-        }, 'logbook-users-template.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }, 'logbook-students-template.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
     public function store(Request $request): View
@@ -44,35 +43,26 @@ class ImportController extends Controller
         $request->validate(['file' => ['required', 'file', 'mimes:csv,txt', 'max:2048']], [], ['file' => 'CSV file']);
 
         $rows = $this->read($request->file('file')->getRealPath());
-        $supervisors = User::query()->where('role', User::ROLE_SUPERVISOR)->pluck('id', 'username')->mapWithKeys(fn ($id, $u) => [Str::lower($u) => $id]);
+        $supervisor = $request->user();
 
         $created = [];
         $skipped = [];
         $seen = [];
 
-        DB::transaction(function () use ($rows, $supervisors, &$created, &$skipped, &$seen) {
+        DB::transaction(function () use ($rows, $supervisor, &$created, &$skipped, &$seen) {
             foreach ($rows as $line => $row) {
-                $role = Str::lower($row['role'] ?: User::ROLE_STUDENT);
-                $username = trim($row['username']);
-                if ($role === User::ROLE_STUDENT) {
-                    $username = Str::upper($username);
-                }
+                $username = Str::upper(trim($row['username']));
 
-                $validator = Validator::make([...$row, 'username' => $username, 'role' => $role], [
+                $validator = Validator::make([...$row, 'username' => $username], [
                     'username' => ['required', 'max:50', 'regex:/^[A-Za-z0-9._-]+$/', Rule::unique('users')],
                     'name' => ['required', 'max:255'],
                     'email' => ['nullable', 'email', 'max:255', Rule::unique('users')],
-                    'role' => ['required', Rule::in(User::ROLES)],
                     'password' => ['nullable', 'min:8'],
                 ]);
 
-                $supervisorKey = Str::lower(trim($row['supervisor']));
                 $errors = $validator->errors()->all();
                 if (isset($seen[Str::lower($username)])) {
                     $errors[] = 'This username appears twice in the file.';
-                }
-                if ($role === User::ROLE_STUDENT && $supervisorKey !== '' && ! $supervisors->has($supervisorKey)) {
-                    $errors[] = "Supervisor \"{$row['supervisor']}\" was not found.";
                 }
 
                 if ($errors) {
@@ -88,22 +78,21 @@ class ImportController extends Controller
                     'username' => $username,
                     'name' => trim($row['name']),
                     'email' => $row['email'] ?: null,
-                    'role' => $role,
-                    'supervisor_id' => $role === User::ROLE_STUDENT ? $supervisors->get($supervisorKey) : null,
+                    'role' => User::ROLE_STUDENT,
+                    'supervisor_id' => $supervisor->id,
                     'password' => $password,
                 ]);
 
                 $created[] = [
                     'username' => $username,
                     'name' => trim($row['name']),
-                    'role' => $role,
                     // Only show passwords we made up; ones from the file are already known.
                     'password' => $row['password'] ? null : $password,
                 ];
             }
         });
 
-        return view('admin.import', ['results' => ['created' => $created, 'skipped' => $skipped, 'total' => count($rows)]]);
+        return view('students.import', ['results' => ['created' => $created, 'skipped' => $skipped, 'total' => count($rows)]]);
     }
 
     /**
@@ -118,8 +107,6 @@ class ImportController extends Controller
             'username' => ['username', 'matric', 'matricno', 'nomatrik', 'matrik', 'staffid', 'id'],
             'name' => ['name', 'fullname', 'nama', 'namapenuh'],
             'email' => ['email', 'emel', 'e-mail'],
-            'role' => ['role', 'peranan', 'type'],
-            'supervisor' => ['supervisor', 'supervisorusername', 'penyelia'],
             'password' => ['password', 'katalaluan'],
         ];
 

@@ -15,21 +15,14 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed demo accounts for local development.
      *
-     * Coordinator: coordinator / password
      * Supervisor: dr.aisyah / password
      * Students:   A192910, A192911 / password
      */
     public function run(): void
     {
         $semester = Semester::factory()->current()->create([
-            'name' => 'Semester 1 2026/2027',
+            'name' => 'Semester 1 2024/2025',
             'starts_on' => now()->subWeeks(5)->startOfWeek(),
-        ]);
-
-        User::factory()->coordinator()->create([
-            'username' => 'coordinator',
-            'name' => 'Prof. Madya Dr. Hafiz Osman',
-            'email' => 'fyp.coordinator@ukm.edu.my',
         ]);
 
         $supervisor = User::factory()->supervisor()->create([

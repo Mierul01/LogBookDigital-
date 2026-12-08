@@ -55,7 +55,7 @@ class ProfileController extends Controller
     public function project(Request $request): RedirectResponse
     {
         $semester = Semester::current();
-        abort_unless($semester, 422, 'There is no current semester yet. Ask your FYP coordinator.');
+        abort_unless($semester, 422, 'There is no current semester yet. Ask your supervisor.');
 
         $data = $request->validateWithBag('project', [
             'title' => ['required', 'string', 'max:255'],

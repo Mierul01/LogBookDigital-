@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Digital LogBook+ | Universiti Kebangsaan Malaysia</title>
-    <meta name="description" content="Digital LogBook+, the weekly Final Year Project logbook for Universiti Kebangsaan Malaysia students, supervisors and the FYP coordinator.">
+    <meta name="description" content="Digital LogBook+, the weekly Final Year Project logbook for Universiti Kebangsaan Malaysia students and their supervisors.">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
     <link rel="icon" type="image/png" href="{{ asset('images/ukm-crest.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/ukm-crest.png') }}">
@@ -164,7 +164,7 @@
         .head p { margin: 0; max-width: 36em; color: var(--muted); }
 
         /* Accounts */
-        .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
         .role { overflow: hidden; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
         .role-top { display: flex; align-items: center; gap: 12px; padding: 18px 18px 0; }
         .role-top i { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; color: #fff; }
@@ -174,15 +174,13 @@
         .role ul { margin: 12px 0 0; padding: 0 18px 16px; list-style: none; color: var(--muted); font-size: 14px; }
         .role li { display: flex; gap: 8px; padding: 3px 0; }
         .role li::before { content: ''; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: currentColor; opacity: 0.5; }
-        .role-shot { height: 190px; overflow: hidden; margin: 0 18px; border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; }
+        .role-shot { height: 250px; overflow: hidden; margin: 0 18px; border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; }
         .role-shot img { width: 165%; max-width: none; }
         .role.student i { background: var(--blue); }
         .role.student .role-shot { background: var(--blue-soft); }
         .role.supervisor i { background: var(--gold); color: #1c1503; }
-        .role.coordinator i { background: var(--red); }
         .role.student { border-top: 4px solid var(--blue); }
         .role.supervisor { border-top: 4px solid var(--gold); }
-        .role.coordinator { border-top: 4px solid var(--red); }
 
         /* One week, start to finish */
         .flow { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center; padding: 24px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
@@ -260,7 +258,7 @@
         <div class="wrap hero-body">
             <div data-in>
                 <h1>Every FYP week, written, <span class="sign">signed<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14c30-9 62-11 96-7s68 6 98-4"/></svg></span> and approved in one place.</h1>
-                <p class="lead">Students fill in the weekly logbook and sign it. Supervisors approve and sign, or send it back with a comment. The FYP coordinator sees every student's progress.</p>
+                <p class="lead">Students fill in the weekly logbook and sign it. Supervisors approve and sign it, or send it back with a comment, and follow each student's progress.</p>
                 <div class="actions">
                     @if ($demo)
                         <form method="POST" action="{{ route('demo.enter', 'student') }}" data-demo-enter="student">
@@ -281,7 +279,7 @@
                 <ul class="facts">
                     <li><b>14</b><span>weeks a semester</span></li>
                     <li><b>2</b><span>signatures an entry</span></li>
-                    <li><b>3</b><span>accounts</span></li>
+                    <li><b>2</b><span>accounts</span></li>
                 </ul>
             </div>
 
@@ -307,7 +305,7 @@
             <ul class="wrap">
                 <li><i style="background: var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></i><div><b>Student</b><span>Writes and signs the logbook each week</span></div></li>
                 <li><i style="background: var(--gold); color: #1c1503"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></i><div><b>Supervisor</b><span>Approves and signs, or sends it back</span></div></li>
-                <li><i style="background: var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></i><div><b>FYP coordinator</b><span>Follows every student in the faculty</span></div></li>
+                <li><i style="background: var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><div><b>Semester</b><span>14 weeks, each with its own deadline</span></div></li>
             </ul>
         </div>
     </div>
@@ -315,7 +313,7 @@
     <main class="wrap">
         <section aria-labelledby="roles-title">
             <div class="head" data-in>
-                <h2 id="roles-title">Three accounts, one logbook</h2>
+                <h2 id="roles-title">Two accounts, one logbook</h2>
                 <p>Each person signs in to the view they need.@if ($demo) The demo bar at the bottom of every page switches between them.@endif</p>
             </div>
             <div class="roles">
@@ -327,6 +325,7 @@
                     <ul>
                         <li>Weekly entry with meeting details and files</li>
                         <li>Due dates, late tags and overdue weeks</li>
+                        <li>Signs each entry on a signature pad</li>
                         <li>Printable full logbook for submission</li>
                     </ul>
                     <div class="role-shot"><img src="{{ asset('images/landing/student.png') }}" alt="Student dashboard" loading="lazy" width="1440" height="900"></div>
@@ -340,20 +339,9 @@
                         <li>Review queue of entries waiting for a signature</li>
                         <li>Students falling behind, with missing weeks</li>
                         <li>Progress report for each student</li>
+                        <li>Sets up the semester and imports students from Excel</li>
                     </ul>
                     <div class="role-shot"><img src="{{ asset('images/landing/supervisor.png') }}" alt="Supervisor dashboard" loading="lazy" width="1440" height="900"></div>
-                </article>
-                <article class="role coordinator" data-in style="--d: 0.16s">
-                    <div class="role-top">
-                        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></i>
-                        <div><h3>FYP coordinator</h3><small>Runs the semester</small></div>
-                    </div>
-                    <ul>
-                        <li>All accounts, with CSV import</li>
-                        <li>Semesters, weeks and deadlines</li>
-                        <li>Faculty-wide reports and Excel export</li>
-                    </ul>
-                    <div class="role-shot"><img src="{{ asset('images/landing/coordinator.png') }}" alt="Coordinator dashboard" loading="lazy" width="1440" height="900"></div>
                 </article>
             </div>
         </section>

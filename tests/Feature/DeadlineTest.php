@@ -57,7 +57,6 @@ class DeadlineTest extends TestCase
         $this->actingAs($this->student)->get('/dashboard')->assertOk()->assertSee('past the deadline');
         $this->actingAs($this->supervisor)->get('/dashboard')->assertOk()->assertSee('Falling behind');
         $this->actingAs($this->supervisor)->get('/students')->assertOk()->assertSee('2 weeks overdue');
-        $this->actingAs(User::factory()->coordinator()->create())->get('/admin/users?role=student')->assertOk()->assertSee('2 overdue');
     }
 
     public function test_late_entries_are_tagged_in_the_list(): void

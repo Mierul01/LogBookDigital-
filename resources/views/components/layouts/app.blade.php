@@ -44,21 +44,15 @@
                 <x-icon name="home" /> {{ __('Dashboard') }}
             </a>
             <a href="{{ route('logbooks.index') }}" @class(['nav-link', 'active' => request()->routeIs('logbooks.*') && ! request()->routeIs('logbooks.create')])>
-                <x-icon name="book" /> {{ __($user->isStaff() ? 'Student Logbooks' : 'My Logbook') }}
+                <x-icon name="book" /> {{ __($user->isSupervisor() ? 'Student Logbooks' : 'My Logbook') }}
             </a>
-            @if ($user->isCoordinator())
-                <a href="{{ route('admin.users.index') }}" @class(['nav-link', 'active' => request()->routeIs('admin.users.*', 'admin.import.*')])>
-                    <x-icon name="users" /> {{ __('Users') }}
-                </a>
-                <a href="{{ route('admin.semesters.index') }}" @class(['nav-link', 'active' => request()->routeIs('admin.semesters.*')])>
-                    <x-icon name="calendar" /> {{ __('Semesters') }}
-                </a>
-            @elseif ($user->isSupervisor())
+            @if ($user->isSupervisor())
                 <a href="{{ route('students.index') }}" @class(['nav-link', 'active' => request()->routeIs('students.*')])>
                     <x-icon name="users" /> {{ __('Students') }}
                 </a>
-            @endif
-            @if ($user->isStaff())
+                <a href="{{ route('semesters.index') }}" @class(['nav-link', 'active' => request()->routeIs('semesters.*')])>
+                    <x-icon name="calendar" /> {{ __('Semesters') }}
+                </a>
                 <a href="{{ route('reports.index') }}" @class(['nav-link', 'active' => request()->routeIs('reports.*')])>
                     <x-icon name="chart" /> {{ __('Reports') }}
                 </a>
@@ -133,10 +127,9 @@
         @php
             // Breadcrumb section for the current page.
             $section = match (true) {
-                request()->routeIs('logbooks.*') => [$user->isStaff() ? 'Student Logbooks' : 'My Logbook', route('logbooks.index')],
-                request()->routeIs('admin.semesters.*') => ['Semesters', route('admin.semesters.index')],
+                request()->routeIs('logbooks.*') => [$user->isSupervisor() ? 'Student Logbooks' : 'My Logbook', route('logbooks.index')],
+                request()->routeIs('semesters.*') => ['Semesters', route('semesters.index')],
                 request()->routeIs('reports.*') => ['Reports', route('reports.index')],
-                request()->routeIs('admin.*') => ['Users', route('admin.users.index')],
                 request()->routeIs('students.*') => ['Students', route('students.index')],
                 request()->routeIs('profile') => ['Account', route('profile')],
                 default => null,

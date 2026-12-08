@@ -136,7 +136,7 @@
                             <button type="submit" class="btn btn-primary"><x-icon name="check" class="h-4 w-4" /> {{ __('Save project') }}</button>
                         </div>
                     @else
-                        <p class="px-6 py-5 text-sm text-zinc-500">{{ __('Your FYP coordinator hasn\'t opened a semester yet.') }}</p>
+                        <p class="px-6 py-5 text-sm text-zinc-500">{{ __('Your supervisor hasn\'t opened a semester yet.') }}</p>
                     @endif
                 </form>
             @endif

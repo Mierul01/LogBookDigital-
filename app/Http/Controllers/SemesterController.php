@@ -1,21 +1,20 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\Semester;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * The FYP coordinator sets up semesters and picks the current one, which new logbook entries go into.
+ * Supervisors set up semesters and pick the current one, which new logbook entries go into.
  */
 class SemesterController extends Controller
 {
     public function index(): View
     {
-        return view('admin.semesters.index', [
+        return view('semesters.index', [
             'semesters' => Semester::query()
                 ->withCount(['logbooks', 'projects'])
                 ->orderByDesc('starts_on')
@@ -25,7 +24,7 @@ class SemesterController extends Controller
 
     public function create(): View
     {
-        return view('admin.semesters.form', ['semester' => new Semester(['starts_on' => now()->startOfWeek(), 'due_days' => 3])]);
+        return view('semesters.form', ['semester' => new Semester(['starts_on' => now()->startOfWeek(), 'due_days' => 3])]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -36,14 +35,14 @@ class SemesterController extends Controller
             $semester->makeCurrent();
         }
 
-        return redirect()->route('admin.semesters.index')
+        return redirect()->route('semesters.index')
             ->with('success_title', 'Semester added')
             ->with('success', "{$semester->name} was created.");
     }
 
     public function edit(Semester $semester): View
     {
-        return view('admin.semesters.form', ['semester' => $semester]);
+        return view('semesters.form', ['semester' => $semester]);
     }
 
     public function update(Request $request, Semester $semester): RedirectResponse
@@ -54,7 +53,7 @@ class SemesterController extends Controller
             $semester->makeCurrent();
         }
 
-        return redirect()->route('admin.semesters.index')
+        return redirect()->route('semesters.index')
             ->with('success_title', 'Semester updated')
             ->with('success', "{$semester->name} was saved.");
     }
@@ -76,7 +75,7 @@ class SemesterController extends Controller
 
         $semester->delete();
 
-        return redirect()->route('admin.semesters.index')
+        return redirect()->route('semesters.index')
             ->with('success_title', 'Semester deleted')
             ->with('success', "{$semester->name} was removed.");
     }

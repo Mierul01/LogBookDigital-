@@ -22,7 +22,7 @@ class Semester extends Model
         ];
     }
 
-    /** The semester new logbook entries go into (set by the coordinator). */
+    /** The semester new logbook entries go into (set by a supervisor). */
     public static function current(): ?self
     {
         return static::query()->where('is_current', true)->latest('starts_on')->first();

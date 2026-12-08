@@ -1,8 +1,5 @@
 <?php
 
-use App\Http\Controllers\Admin\ImportController;
-use App\Http\Controllers\Admin\SemesterController;
-use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\DashboardController;
@@ -11,7 +8,9 @@ use App\Http\Controllers\LogbookController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SemesterController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\StudentImportController;
 use App\Models\Semester;
 use Illuminate\Support\Facades\Route;
 
@@ -50,22 +49,17 @@ Route::middleware('auth')->group(function () {
     Route::put('profile/password', [ProfileController::class, 'password'])->middleware('demo')->name('profile.password');
     Route::put('profile/project', [ProfileController::class, 'project'])->middleware('role:student')->name('profile.project');
 
-    Route::middleware('role:supervisor,coordinator')->group(function () {
+    Route::middleware('role:supervisor')->group(function () {
         Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
         Route::get('reports/students.csv', [ReportController::class, 'exportStudents'])->name('reports.students.export');
-        Route::get('reports/supervisors.csv', [ReportController::class, 'exportSupervisors'])->name('reports.supervisors.export');
     });
 
+    // Supervisors: their students, and the semester set-up.
     Route::middleware(['role:supervisor', 'demo'])->group(function () {
+        Route::get('students/import', [StudentImportController::class, 'create'])->name('students.import.create');
+        Route::post('students/import', [StudentImportController::class, 'store'])->name('students.import.store');
+        Route::get('students/import/template.csv', [StudentImportController::class, 'template'])->name('students.import.template');
         Route::resource('students', StudentController::class)->except('show');
-    });
-
-    // FYP coordinator: every account in the faculty.
-    Route::middleware(['role:coordinator', 'demo'])->prefix('admin')->name('admin.')->group(function () {
-        Route::get('users/import', [ImportController::class, 'create'])->name('import.create');
-        Route::post('users/import', [ImportController::class, 'store'])->name('import.store');
-        Route::get('users/import/template.csv', [ImportController::class, 'template'])->name('import.template');
-        Route::resource('users', UserController::class)->except('show');
         Route::resource('semesters', SemesterController::class)->except('show');
         Route::post('semesters/{semester}/current', [SemesterController::class, 'makeCurrent'])->name('semesters.current');
     });

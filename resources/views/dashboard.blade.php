@@ -1,9 +1,8 @@
 @php
     use Illuminate\Support\Str;
 
-    // Supervisors and the coordinator share the staff dashboard; the coordinator's covers every student.
-    $isSupervisor = $user->isStaff();
-    $studentsUrl = $user->isCoordinator() ? route('admin.users.index', ['role' => 'student']) : route('students.index');
+    $isSupervisor = $user->isSupervisor();
+    $studentsUrl = route('students.index');
     $hour = now()->hour;
     $greeting = __($hour < 12 ? 'Good morning' : ($hour < 18 ? 'Good afternoon' : 'Good evening'));
     $firstName = Str::of($user->name)->replaceMatches('/^((Prof|Madya|Dr|Ir|Ts|Datuk|Dato|Encik|Puan|Cik)\.?\s+)+/i', '')->before(' ');
@@ -21,10 +20,10 @@
 
     $tiles = $isSupervisor
         ? [
-            ['Students', $stats['students'], 'users', 'from-brand-500 to-brand-700', '#2f66b5', $cumulative($series['submitted']), ($user->isCoordinator() ? 'In the whole faculty' : 'Under your supervision'), $studentsUrl],
+            ['Students', $stats['students'], 'users', 'from-brand-500 to-brand-700', '#2f66b5', $cumulative($series['submitted']), 'Under your supervision', $studentsUrl],
             ['Total entries', $stats['total'], 'document', 'from-brand-400 to-brand-600', '#5583c9', $cumulative($series['submitted']), __('+:count in the last 7 days', ['count' => $stats['this_week']]), route('logbooks.index')],
             ['Approved', $stats['reviewed'], 'shield', 'from-emerald-400 to-emerald-600', '#34d399', $cumulative($series['approved']), __(':rate% of all entries', ['rate' => $stats['approval_rate']]), route('logbooks.index', ['status' => 'approved'])],
-            ['Awaiting review', $stats['pending'], 'clock', 'from-amber-300 to-amber-500', '#f5b41a', $series['pending'], $stats['pending'] ? ($user->isCoordinator() ? 'With the supervisors' : 'Needs your signature') : 'All caught up', route('logbooks.index', ['status' => 'pending'])],
+            ['Awaiting review', $stats['pending'], 'clock', 'from-amber-300 to-amber-500', '#f5b41a', $series['pending'], $stats['pending'] ? 'Needs your signature' : 'All caught up', route('logbooks.index', ['status' => 'pending'])],
         ]
         : [
             ['Weeks logged', $stats['total'].'/'.$stats['weeks'], 'calendar', 'from-brand-500 to-brand-700', '#2f66b5', $cumulative($series['submitted']), $stats['next_week'] ? __('Week :week is next', ['week' => $stats['next_week']]) : 'Every week is logged', $stats['next_week'] ? route('logbooks.create') : route('logbooks.index')],
@@ -43,7 +42,7 @@
     $donutTotal = max(1, array_sum(array_column($donut, 1)));
 @endphp
 
-<x-layouts.app title="{{ __('Dashboard') }}" :subtitle="$user->isCoordinator() ? 'Overview of every FYP student in the faculty' : ($isSupervisor ? 'Overview of your supervised students' : 'Your final year project logbook at a glance')">
+<x-layouts.app title="{{ __('Dashboard') }}" :subtitle="$isSupervisor ? 'Overview of your supervised students' : 'Your final year project logbook at a glance'">
     @if ($user->isStudent() && $stats['next_week'])
         <x-slot:actions>
             <a href="{{ route('logbooks.create') }}" class="btn btn-primary"><x-icon name="plus" class="h-4 w-4" /> <span class="hidden sm:inline">{{ __('New entry') }}</span></a>
@@ -58,7 +57,6 @@
                 $weekNow = $semester?->currentWeek() ?? 0;
                 [$actionLabel, $actionUrl] = match (true) {
                     $user->isSupervisor() && $stats['pending'] > 0 => [__('Review pending entries'), route('logbooks.index', ['status' => 'pending'])],
-                    $user->isCoordinator() => [__('Open reports'), route('reports.index')],
                     ! $isSupervisor && $stats['revision'] > 0 => [__('Fix sent-back entries'), route('logbooks.index', ['status' => 'revision'])],
                     ! $isSupervisor && (bool) $stats['next_week'] => [__('Write week :week', ['week' => $stats['next_week']]), route('logbooks.create')],
                     default => [null, null],
@@ -78,9 +76,7 @@
                     <p class="mt-0.5 text-sm text-zinc-600">
                         @if ($isSupervisor)
                             @if ($stats['pending'])
-                                {{ trans_choice($user->isCoordinator()
-                                    ? '{1} There is :count entry waiting for supervisors to review.|[2,*] There are :count entries waiting for supervisors to review.'
-                                    : '{1} You have :count entry waiting for your review and signature.|[2,*] You have :count entries waiting for your review and signature.', $stats['pending']) }}
+                                {{ trans_choice('{1} You have :count entry waiting for your review and signature.|[2,*] You have :count entries waiting for your review and signature.', $stats['pending']) }}
                             @else
                                 {{ __('You\'re all caught up. Every submitted entry has been reviewed.') }}
                             @endif
@@ -206,7 +202,7 @@
                             </li>
                         @empty
                             <li class="py-8 text-center text-sm text-zinc-500">
-                                {{ __('No students yet.') }} <a href="{{ ($user->isCoordinator() ? route('admin.users.create', ['role' => 'student']) : route('students.create')) }}" class="font-semibold text-brand-600">{{ __('Register one') }}</a>
+                                {{ __('No students yet.') }} <a href="{{ route('students.create') }}" class="font-semibold text-brand-600">{{ __('Register one') }}</a>
                             </li>
                         @endforelse
                     </ul>

@@ -2,7 +2,7 @@
 
 A weekly project logbook for UKM students and their supervisors, built with **Laravel 12**, Blade, and Tailwind CSS 4.
 
-**Live demo:** https://mierul01.github.io/LogBookDigital-/ (sample data, switch between the student, supervisor and coordinator views; saving is turned off)
+**Live demo:** https://mierul01.github.io/LogBookDigital-/ (sample data, switch between the student and supervisor views; saving is turned off)
 
 ![Student dashboard](docs/images/dashboard.png)
 
@@ -15,17 +15,14 @@ A weekly project logbook for UKM students and their supervisors, built with **La
 **Supervisors**
 - Read each entry and either **approve and sign** it or **send it back** with a comment; the student fixes and resends it.
 - See who is falling behind, and export their students' progress to Excel.
-
-**FYP coordinator**
-- Creates every account (there is no public sign-up), assigns students to supervisors, and imports many users at once from a CSV file.
-- Sets up semesters (start date, days allowed to submit) and picks the current one.
-- Sees every logbook, plus reports per supervisor and per student with Excel export.
+- Add their students one by one or many at once from a CSV file (there is no public sign-up).
+- Set up semesters (start date, days allowed to submit) and pick the current one.
 
 **For everyone**
 - Signed entries are locked, and every entry keeps a full change history (who changed what, and the old text).
 - Notifications in the top bar and by email, a daily reminder on each week's due date, and a Monday summary for supervisors.
 - The **full logbook** shows all 14 weeks with both signatures, ready to print or save as PDF.
-- Forgot password by email, and a light/dark mode switch.
+- Forgot password by email.
 
 ## Running it locally
 
@@ -51,7 +48,6 @@ While you're changing the UI, run `npm run dev` alongside `php artisan serve` so
 
 | Role        | Username      | Password   |
 |-------------|---------------|------------|
-| Coordinator | `coordinator` | `password` |
 | Supervisor  | `dr.aisyah`   | `password` |
 | Student     | `A192910`     | `password` |
 | Student     | `A192911`     | `password` |
@@ -63,7 +59,9 @@ While you're changing the UI, run `npm run dev` alongside `php artisan serve` so
   `* * * * * cd /path/to/app && php artisan schedule:run >> /dev/null 2>&1`
   You can also run `php artisan logbook:remind` by hand (`--digest` sends the supervisor summary on any day).
 - **Files:** attachments are stored privately in `storage/app/private/attachments`; include that folder in backups.
-- **First semester:** log in as the coordinator, open **Semesters**, and add the current semester before students start writing.
+- **Supervisor accounts:** made by the administrator on the server, for example
+  `php artisan logbook:supervisor dr.lee "Dr. Lee Chong Wei" --email=lee@ukm.edu.my` (it asks for the password).
+- **First semester:** a supervisor opens **Semesters** and adds the current semester before students start writing.
 
 ## Tests
 
@@ -95,7 +93,7 @@ php artisan test
 
 The live site runs the Laravel app itself in **demo mode** (`DEMO_MODE=true`):
 
-- the landing page has a **View demo** button, and a demo bar on every page switches between the student, supervisor and coordinator accounts;
+- the landing page has a **View demo** button, and a demo bar on every page switches between the student and supervisor accounts;
 - the login page lists the sample accounts (password `password`);
 - account, semester and password changes and file uploads are turned off, everything else works (writing, signing, approving, sending back);
 - the sample data (`DemoSeeder`) is rebuilt every time the server starts.

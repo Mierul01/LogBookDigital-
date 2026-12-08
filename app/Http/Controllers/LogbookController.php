@@ -8,7 +8,6 @@ use App\Models\Logbook;
 use App\Models\LogbookAttachment;
 use App\Models\LogbookEvent;
 use App\Models\Semester;
-use App\Models\User;
 use App\Notifications\LogbookActivity;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -31,26 +30,19 @@ class LogbookController extends Controller
             $status = Logbook::STATUS_APPROVED;
         }
 
-        $supervisorId = $user->isCoordinator() ? $request->query('supervisor') : null;
-
         // Current semester unless another one (or "all") is picked.
         $semesters = Semester::query()->orderByDesc('starts_on')->get(['id', 'name', 'is_current']);
         $semesterParam = $request->query('semester');
         $semester = $semesterParam === 'all' ? null : ($semesters->firstWhere('id', (int) $semesterParam) ?? $semesters->firstWhere('is_current', true));
 
-        $query = match (true) {
-            $user->isCoordinator() => Logbook::query()->select('logbooks.*'),
-            $user->isSupervisor() => $user->supervisedLogbooks(),
-            default => $user->logbooks(),
-        };
+        $query = $user->isSupervisor() ? $user->supervisedLogbooks() : $user->logbooks();
 
         $logbooks = $query
             ->with(['student', 'semester'])
             ->inSemester($semester)
             ->when(in_array($status, [Logbook::STATUS_PENDING, Logbook::STATUS_REVISION, Logbook::STATUS_APPROVED], true),
                 fn ($q) => $q->where('logbooks.status', $status))
-            ->when($user->isStaff() && $studentId, fn ($q) => $q->where('logbooks.student_id', $studentId))
-            ->when($supervisorId, fn ($q) => $q->whereIn('logbooks.student_id', User::query()->select('id')->where('supervisor_id', $supervisorId)))
+            ->when($user->isSupervisor() && $studentId, fn ($q) => $q->where('logbooks.student_id', $studentId))
             ->when($search, fn ($q) => $q->where(fn ($q) => $q
                 ->where('logbooks.progress', 'like', "%{$search}%")
                 ->orWhere('logbooks.current_status', 'like', "%{$search}%")
@@ -62,17 +54,10 @@ class LogbookController extends Controller
 
         return view('logbooks.index', [
             'logbooks' => $logbooks,
-            'students' => match (true) {
-                $user->isCoordinator() => User::query()->where('role', User::ROLE_STUDENT)
-                    ->when($supervisorId, fn ($q) => $q->where('supervisor_id', $supervisorId))
-                    ->orderBy('name')->get(['id', 'name', 'username']),
-                $user->isSupervisor() => $user->students()->orderBy('name')->get(['id', 'name', 'username']),
-                default => collect(),
-            },
-            'supervisors' => $user->isCoordinator() ? User::query()->where('role', User::ROLE_SUPERVISOR)->orderBy('name')->get(['id', 'name']) : collect(),
+            'students' => $user->isSupervisor() ? $user->students()->orderBy('name')->get(['id', 'name', 'username']) : collect(),
             'semesters' => $semesters,
             'semester' => $semester,
-            'filters' => ['status' => $status, 'student' => $studentId, 'supervisor' => $supervisorId, 'q' => $search, 'semester' => $semesterParam],
+            'filters' => ['status' => $status, 'student' => $studentId, 'q' => $search, 'semester' => $semesterParam],
         ]);
     }
 
@@ -241,11 +226,7 @@ class LogbookController extends Controller
     {
         $user = $request->user();
 
-        $student = match (true) {
-            $user->isCoordinator() => User::query()->where('role', User::ROLE_STUDENT)->findOrFail($request->query('student')),
-            $user->isSupervisor() => $user->students()->findOrFail($request->query('student')),
-            default => $user,
-        };
+        $student = $user->isSupervisor() ? $user->students()->findOrFail($request->query('student')) : $user;
 
         $semester = Semester::find($request->query('semester')) ?? Semester::current();
 
@@ -288,7 +269,7 @@ class LogbookController extends Controller
     {
         return redirect()->route('logbooks.index')
             ->with('success_title', 'No semester open yet')
-            ->with('success', 'Your FYP coordinator has not opened this semester yet. You can write entries once they do.');
+            ->with('success', 'Your supervisor has not opened this semester yet. You can write entries once they do.');
     }
 
     private function notifySupervisor(Logbook $logbook, string $kind, string $message): void

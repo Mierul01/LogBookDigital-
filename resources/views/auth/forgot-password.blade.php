@@ -13,7 +13,7 @@
     </form>
 
     <p class="mt-6 text-center text-sm text-zinc-500">
-        {{ __('No email on your account? Ask your supervisor or FYP coordinator to reset it.') }}
+        {{ __('No email on your account? Ask your supervisor to reset it.') }}
     </p>
     <p class="mt-3 text-center text-sm">
         <a href="{{ route('login') }}" class="font-semibold text-brand-600 hover:text-brand-700">{{ __('Back to log in') }}</a>

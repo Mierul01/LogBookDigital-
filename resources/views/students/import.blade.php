@@ -1,10 +1,10 @@
-<x-layouts.app title="{{ __('Import Users') }}" subtitle="{{ __('Add many students or supervisors at once from a CSV file') }}">
+<x-layouts.app title="{{ __('Import Students') }}" subtitle="{{ __('Add many of your students at once from a CSV file') }}">
     <x-slot:actions>
-        <a href="{{ route('admin.users.index') }}" class="btn btn-secondary"><x-icon name="list" class="h-4 w-4" /> <span class="hidden sm:inline">{{ __('All users') }}</span></a>
+        <a href="{{ route('students.index') }}" class="btn btn-secondary"><x-icon name="list" class="h-4 w-4" /> <span class="hidden sm:inline">{{ __('My students') }}</span></a>
     </x-slot:actions>
 
     <div class="grid gap-4 lg:grid-cols-3">
-        <form method="POST" action="{{ route('admin.import.store') }}" enctype="multipart/form-data" class="card animate-fade-up lg:col-span-2">
+        <form method="POST" action="{{ route('students.import.store') }}" enctype="multipart/form-data" class="card animate-fade-up lg:col-span-2">
             @csrf
             <div class="card-header">
                 <span class="card-icon bg-brand-50 text-brand-600"><x-icon name="document" class="h-5 w-5" /></span>
@@ -20,7 +20,7 @@
                 </x-field>
             </div>
             <div class="flex justify-between gap-3 rounded-b-2xl border-t border-zinc-100 bg-zinc-50/60 px-6 py-4">
-                <a href="{{ route('admin.import.template') }}" class="btn btn-secondary"><x-icon name="document" class="h-4 w-4" /> {{ __('Download template') }}</a>
+                <a href="{{ route('students.import.template') }}" class="btn btn-secondary"><x-icon name="document" class="h-4 w-4" /> {{ __('Download template') }}</a>
                 <button type="submit" class="btn btn-primary"><x-icon name="check" class="h-4 w-4" /> {{ __('Import') }}</button>
             </div>
         </form>
@@ -28,13 +28,12 @@
         <section class="card p-5 text-sm" data-reveal>
             <h3 class="font-semibold">{{ __('Columns') }}</h3>
             <dl class="mt-3 space-y-2.5 text-zinc-600">
-                <div><dt class="font-medium text-zinc-900">username</dt><dd>{{ __('Matric no. for students, staff username for others. Required.') }}</dd></div>
+                <div><dt class="font-medium text-zinc-900">username</dt><dd>{{ __('Matric no. Required.') }}</dd></div>
                 <div><dt class="font-medium text-zinc-900">name</dt><dd>{{ __('Full name. Required.') }}</dd></div>
                 <div><dt class="font-medium text-zinc-900">email</dt><dd>{{ __('Optional, but needed for "Forgot password" and email notices.') }}</dd></div>
-                <div><dt class="font-medium text-zinc-900">role</dt><dd>{{ __('student, supervisor or coordinator. Blank means student.') }}</dd></div>
-                <div><dt class="font-medium text-zinc-900">supervisor</dt><dd>{{ __('The supervisor\'s username, for students. Import supervisors first.') }}</dd></div>
                 <div><dt class="font-medium text-zinc-900">password</dt><dd>{{ __('Optional. If blank, a temporary one is made and shown once below.') }}</dd></div>
             </dl>
+            <p class="mt-3 text-zinc-500">{{ __('Every imported student is assigned to you.') }}</p>
         </section>
     </div>
 
@@ -66,7 +65,6 @@
                             <tr>
                                 <th class="px-5 py-2.5">{{ __('Username') }}</th>
                                 <th class="px-5 py-2.5">{{ __('Name') }}</th>
-                                <th class="px-5 py-2.5">{{ __('Role') }}</th>
                                 <th class="px-5 py-2.5">{{ __('Temporary password') }}</th>
                             </tr>
                         </thead>
@@ -75,7 +73,6 @@
                                 <tr class="table-row">
                                     <td class="px-5 py-2 font-medium text-zinc-900">{{ $c['username'] }}</td>
                                     <td class="px-5 py-2 text-zinc-600">{{ $c['name'] }}</td>
-                                    <td class="px-5 py-2 text-zinc-600 capitalize">{{ $c['role'] }}</td>
                                     <td class="px-5 py-2 font-mono text-zinc-700">{{ $c['password'] ?? '(from file)' }}</td>
                                 </tr>
                             @endforeach

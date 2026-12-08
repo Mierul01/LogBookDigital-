@@ -13,10 +13,10 @@ class LogbookPolicy
         return true;
     }
 
-    /** Owner student, the student's supervisor, or the FYP coordinator. */
+    /** The owner student or the student's supervisor. */
     public function view(User $user, Logbook $logbook): bool
     {
-        return $this->owns($user, $logbook) || $this->supervises($user, $logbook) || $user->isCoordinator();
+        return $this->owns($user, $logbook) || $this->supervises($user, $logbook);
     }
 
     /** Only students write logbook entries. */

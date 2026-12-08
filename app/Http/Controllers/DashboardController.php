@@ -18,12 +18,11 @@ class DashboardController extends Controller
         $semester = Semester::current();
 
         // Every query below is scoped to the student's own entries, or the supervisor's students' entries.
-        // The coordinator sees the whole faculty.
         $studentQuery = fn () => User::query()->where('role', User::ROLE_STUDENT)
             ->when($user->isSupervisor(), fn ($q) => $q->where('supervisor_id', $user->id));
 
         $scope = fn (): Builder => Logbook::query()->inSemester($semester)->when(
-            $user->isStaff(),
+            $user->isSupervisor(),
             fn ($q) => $q->whereIn('student_id', $studentQuery()->select('id')),
             fn ($q) => $q->where('student_id', $user->id),
         );
@@ -47,7 +46,7 @@ class DashboardController extends Controller
             Logbook::STATUS_REVISION => (int) $matrix->where('status', Logbook::STATUS_REVISION)->sum('total'),
         ];
         $total = array_sum($byStatus);
-        $students = $user->isStaff() ? $studentQuery()->count() : null;
+        $students = $user->isSupervisor() ? $studentQuery()->count() : null;
 
         // Average hours from submission to approval, over the latest 200 approvals.
         $reviewHours = $scope()
@@ -62,7 +61,7 @@ class DashboardController extends Controller
 
         // Weeks whose deadline has passed: every student should have an entry for each of them.
         $pastDue = $semester?->weeksPastDue() ?? 0;
-        $missing = $user->isStaff()
+        $missing = $user->isSupervisor()
             ? max(0, $students * $pastDue - $scope()->where('week_no', '<=', $pastDue)->count())
             : count($user->overdueWeeks($semester));
 
@@ -83,7 +82,7 @@ class DashboardController extends Controller
                 'approval_rate' => $total ? round($byStatus[Logbook::STATUS_APPROVED] / $total * 100) : 0,
                 'review_hours' => $reviewHours,
                 // Entries the supervisor could expect so far (each student x weeks).
-                'expected' => $user->isStaff() ? $students * Logbook::MAX_WEEKS : Logbook::MAX_WEEKS,
+                'expected' => $user->isSupervisor() ? $students * Logbook::MAX_WEEKS : Logbook::MAX_WEEKS,
             ],
             'series' => [
                 'submitted' => $perWeek(),
@@ -99,7 +98,7 @@ class DashboardController extends Controller
             'project' => $user->isStudent() ? $user->project($semester) : null,
             'overdueWeeks' => $user->isStudent() ? $user->overdueWeeks($semester) : [],
             // Staff: students with the most weeks missing past their deadline.
-            'behind' => $user->isStaff() && $pastDue
+            'behind' => $user->isSupervisor() && $pastDue
                 ? $studentQuery()
                     ->withCount(['logbooks as due_logged' => fn ($q) => $q->inSemester($semester)->where('week_no', '<=', $pastDue)])
                     ->orderBy('due_logged')
@@ -109,7 +108,7 @@ class DashboardController extends Controller
                     ->filter(fn ($s) => $s->due_logged < $pastDue)
                 : collect(),
             // Supervisor: students with the most approved weeks.
-            'topStudents' => $user->isStaff()
+            'topStudents' => $user->isSupervisor()
                 ? $studentQuery()
                     ->withCount([
                         'logbooks' => fn ($q) => $q->inSemester($semester),
@@ -121,7 +120,7 @@ class DashboardController extends Controller
                     ->get()
                 : collect(),
             // Supervisor: oldest entries still waiting. Student: latest supervisor comments.
-            'queue' => $user->isStaff()
+            'queue' => $user->isSupervisor()
                 ? $scope()->with('student')->where('status', Logbook::STATUS_PENDING)->oldest('submitted_at')->take(5)->get()
                 : $scope()->whereNotNull('supervisor_comment')->latest('updated_at')->take(5)->get(),
         ]);
