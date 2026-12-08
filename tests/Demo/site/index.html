@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Digital LogBook+ | Live demo</title>
+    <meta name="description" content="Live demo of Digital LogBook+, a weekly Final Year Project logbook for Universiti Kebangsaan Malaysia students, supervisors and the FYP coordinator.">
+    <link rel="icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #1d4f9c;
+            --blue-dark: #183f7f;
+            --blue-soft: #eef4fb;
+            --gold: #f5b41a;
+            --ink: #18181b;
+            --muted: #52525b;
+            --line: #e2e8f0;
+            --page: #f3f6fa;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--ink);
+            font: 400 16px/1.6 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+        }
+        a { color: var(--blue); }
+        a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+        header { background: #fff; border-bottom: 1px solid var(--line); }
+        .brand { display: flex; align-items: center; gap: 12px; padding: 14px 0; }
+        .brand img { width: 44px; height: 44px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: #fff; object-fit: contain; }
+        .brand strong { display: block; font-size: 16px; }
+        .brand strong span { color: var(--gold); }
+        .brand small { display: block; color: var(--muted); font-size: 13px; }
+
+        .intro { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: start; padding: 48px 0 32px; }
+        h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.02em; }
+        h1 .mark { box-shadow: inset 0 -0.32em 0 rgba(245, 180, 26, 0.35); }
+        .lead { margin: 16px 0 0; color: var(--muted); font-size: 17px; max-width: 34em; }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px;
+            border-radius: 12px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none;
+        }
+        .btn:hover { background: var(--blue-dark); }
+        .quiet { font-weight: 600; text-decoration: none; }
+        .quiet:hover { text-decoration: underline; }
+
+        .roles { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+        .roles h2 { margin: 0; padding: 16px 18px 10px; font-size: 15px; }
+        .role { display: flex; gap: 14px; align-items: flex-start; padding: 14px 18px; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
+        .role:hover { background: var(--blue-soft); }
+        .role b { display: block; color: var(--blue-dark); }
+        .role span { display: block; color: var(--muted); font-size: 14px; line-height: 1.5; }
+        .role i { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; font-style: normal; font-weight: 700; }
+
+        .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
+        .features h2 { grid-column: 1 / -1; margin: 0; padding: 16px 18px 6px; font-size: 15px; }
+        .features p { margin: 0; padding: 12px 18px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+        .features p:nth-of-type(even) { border-left: 1px solid var(--line); }
+        .features p b { display: block; color: var(--ink); font-size: 15px; }
+
+        footer { padding: 16px 0 28px; color: var(--muted); font-size: 13px; }
+        footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+        @media (max-width: 820px) {
+            .intro { grid-template-columns: 1fr; padding-top: 32px; }
+            .features { grid-template-columns: 1fr; }
+            .features p:nth-of-type(even) { border-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wrap brand">
+            <img src="images/ukm.png" alt="Universiti Kebangsaan Malaysia crest" width="44" height="44">
+            <div>
+                <strong>Digital LogBook<span>+</span></strong>
+                <small>Final Year Project, Universiti Kebangsaan Malaysia</small>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="intro" aria-labelledby="title">
+            <div>
+                <h1 id="title">A weekly FYP logbook that students write and <span class="mark">supervisors sign</span>.</h1>
+                <p class="lead">Students record their progress and their meeting with the supervisor every week, then sign the entry. The supervisor approves and signs it, or sends it back with a comment. The FYP coordinator manages accounts and semesters and follows every student's progress.</p>
+                <div class="actions">
+                    <a class="btn" href="student/dashboard.html">Open the student view</a>
+                    <a class="quiet" href="login.html">See the sign-in screen</a>
+                </div>
+            </div>
+
+            <nav class="roles" aria-labelledby="roles-title">
+                <h2 id="roles-title">Explore each account</h2>
+                <a class="role" href="student/dashboard.html"><i aria-hidden="true">S</i><span><b>Student</b><span>Weekly entries with signature, due dates, overdue weeks and the printable full logbook.</span></span></a>
+                <a class="role" href="supervisor/dashboard.html"><i aria-hidden="true">P</i><span><b>Supervisor</b><span>Review queue, approve and sign or send back, students falling behind, progress reports.</span></span></a>
+                <a class="role" href="coordinator/dashboard.html"><i aria-hidden="true">C</i><span><b>FYP coordinator</b><span>All accounts, CSV import, semesters and deadlines, faculty-wide reports.</span></span></a>
+            </nav>
+        </section>
+
+        <section class="features" aria-labelledby="features-title">
+            <h2 id="features-title">What the system does</h2>
+            <p><b>Weekly entry</b>Progress, current status, problems, next week's task, meeting details and evidence files, signed by the student.</p>
+            <p><b>Approve or send back</b>The supervisor signs on a signature pad, or returns the entry with a comment for the student to fix.</p>
+            <p><b>Deadlines</b>Each week has a due date. Late entries are tagged and missing weeks show as overdue.</p>
+            <p><b>History</b>Every edit, send-back and approval is kept with the old and new text.</p>
+            <p><b>Reports</b>Progress per student and per supervisor, with export to Excel and a printable logbook.</p>
+            <p><b>Notifications</b>In-app and email notices, a reminder on each due date and a Monday summary for supervisors.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>This demo uses sample data and does not save changes.</span>
+            <span>Built with Laravel 12, Blade and Tailwind CSS 4. <a href="https://github.com/Mierul01/LogBookDigital-">Source code on GitHub</a></span>
+        </div>
+    </footer>
+</body>
+</html>

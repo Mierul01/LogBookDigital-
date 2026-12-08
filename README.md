@@ -2,6 +2,8 @@
 
 A weekly project logbook for UKM students and their supervisors, built with **Laravel 12**, Blade, and Tailwind CSS 4.
 
+**Live demo:** https://mierul01.github.io/LogBookDigital-/ (sample data, switch between the student, supervisor and coordinator views; saving is turned off)
+
 ![Student dashboard](docs/images/dashboard.png)
 
 **Students**
@@ -88,3 +90,15 @@ php artisan test
 - Access checks now happen on the server for every action. For example, a supervisor can only see and sign their own students' entries.
 - Blade escapes every value it prints, which closes the XSS holes in the old pages.
 - Anyone could self-register as a supervisor before, and that's still true. Students are still added by their supervisor.
+
+## Rebuilding the live demo
+
+The demo on GitHub Pages is a static export of the app with sample data. After changing the app:
+
+```bash
+npm run build
+DEMO_OUT=../demo-site php vendor/bin/phpunit tests/Demo/DemoExportTest.php
+cp -r public/build public/images public/favicon.ico tests/Demo/site/* ../demo-site/
+```
+
+Then commit the contents of `../demo-site` to the `gh-pages` branch. The export is not part of `php artisan test`.

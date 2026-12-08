@@ -1,0 +1,102 @@
+/* Live demo bar: bottom-right, collapsible so it never hides the page. */
+.demo-bar {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100vw - 32px);
+    padding: 6px;
+    border: 1px solid #d9e6f6;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 12px 32px -12px rgba(16, 24, 40, 0.3);
+    font: 500 13px/1.2 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    color: #3f3f46;
+}
+
+.demo-bar-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding-right: 6px;
+}
+
+.demo-bar.is-collapsed .demo-bar-body {
+    display: none;
+}
+
+.demo-bar-toggle {
+    cursor: pointer;
+    padding: 8px 12px;
+    min-height: 36px;
+    border: 0;
+    border-radius: 10px;
+    background: #1d4f9c;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+}
+
+.demo-bar-toggle:hover {
+    background: #183f7f;
+}
+
+.demo-bar-note {
+    color: #52525b;
+}
+
+.demo-bar-roles {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 10px;
+    background: #eef4fb;
+}
+
+.demo-bar-roles a,
+.demo-bar-home {
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: #183f7f;
+    text-decoration: none;
+}
+
+.demo-bar-roles a:hover,
+.demo-bar-home:hover {
+    background: #d9e6f6;
+}
+
+.demo-bar-roles a[aria-current='page'] {
+    background: #1d4f9c;
+    color: #ffffff;
+}
+
+.demo-bar a:focus-visible,
+.demo-bar-toggle:focus-visible {
+    outline: 2px solid #f5b41a;
+    outline-offset: 2px;
+}
+
+.demo-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 80px;
+    z-index: 70;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #183f7f;
+    color: #ffffff;
+    font: 500 14px/1.4 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    box-shadow: 0 12px 32px -12px rgba(16, 24, 40, 0.45);
+}
+
+@media (max-width: 640px) {
+    .demo-bar-note {
+        display: none;
+    }
+}
