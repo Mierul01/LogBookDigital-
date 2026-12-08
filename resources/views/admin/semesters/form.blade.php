@@ -2,10 +2,10 @@
 
 <x-layouts.app :title="$editing ? 'Edit Semester' : 'Add Semester'" subtitle="{{ __('Week 1 starts on the start date; each semester has 14 weeks') }}">
     <x-slot:actions>
-        <a href="{{ route('semesters.index') }}" class="btn btn-secondary"><x-icon name="list" class="h-4 w-4" /> <span class="hidden sm:inline">{{ __('All semesters') }}</span></a>
+        <a href="{{ route('admin.semesters.index') }}" class="btn btn-secondary"><x-icon name="list" class="h-4 w-4" /> <span class="hidden sm:inline">{{ __('All semesters') }}</span></a>
     </x-slot:actions>
 
-    <form method="POST" action="{{ $editing ? route('semesters.update', $semester) : route('semesters.store') }}" class="card max-w-2xl animate-fade-up">
+    <form method="POST" action="{{ $editing ? route('admin.semesters.update', $semester) : route('admin.semesters.store') }}" class="card max-w-2xl animate-fade-up">
         @csrf
         @if ($editing) @method('PUT') @endif
 
@@ -34,7 +34,7 @@
         </div>
 
         <div class="flex justify-end gap-3 rounded-b-2xl border-t border-zinc-100 bg-zinc-50/60 px-6 py-4">
-            <a href="{{ route('semesters.index') }}" class="btn btn-secondary">{{ __('Cancel') }}</a>
+            <a href="{{ route('admin.semesters.index') }}" class="btn btn-secondary">{{ __('Cancel') }}</a>
             <button type="submit" class="btn btn-primary"><x-icon name="check" class="h-4 w-4" /> {{ __($editing ? 'Save changes' : 'Add semester') }}</button>
         </div>
     </form>

@@ -10,7 +10,7 @@ class EnsureRole
 {
     /**
      * Only let the request through when the signed-in user has one of the given roles
-     * (e.g. role:supervisor).
+     * (e.g. role:supervisor,coordinator).
      *
      * @param  Closure(Request): (Response)  $next
      */

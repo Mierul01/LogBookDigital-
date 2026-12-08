@@ -23,11 +23,13 @@ class DemoSeeder extends Seeder
         $this->call(DatabaseSeeder::class);
 
         $semester = Semester::current();
+        $coordinator = User::where('role', 'coordinator')->firstOrFail();
         $supervisor = User::where('username', 'dr.aisyah')->firstOrFail();
         $amirul = User::where('username', 'A192910')->firstOrFail();
         $nurul = User::where('username', 'A192911')->firstOrFail();
 
         // Sample addresses only: nothing that could be a real person's mailbox.
+        $coordinator->update(['email' => 'kp@example.com']);
         $supervisor->update(['email' => 'aisyah.rahman@example.com']);
         $amirul->update(['email' => 'a192910@example.com']);
         $nurul->update(['email' => 'a192911@example.com']);

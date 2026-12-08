@@ -44,15 +44,21 @@
                 <x-icon name="home" /> {{ __('Dashboard') }}
             </a>
             <a href="{{ route('logbooks.index') }}" @class(['nav-link', 'active' => request()->routeIs('logbooks.*') && ! request()->routeIs('logbooks.create')])>
-                <x-icon name="book" /> {{ __($user->isSupervisor() ? 'Student Logbooks' : 'My Logbook') }}
+                <x-icon name="book" /> {{ __($user->isStaff() ? 'Student Logbooks' : 'My Logbook') }}
             </a>
-            @if ($user->isSupervisor())
+            @if ($user->isCoordinator())
+                <a href="{{ route('admin.users.index') }}" @class(['nav-link', 'active' => request()->routeIs('admin.users.*', 'admin.import.*')])>
+                    <x-icon name="users" /> {{ __('Users') }}
+                </a>
+                <a href="{{ route('admin.semesters.index') }}" @class(['nav-link', 'active' => request()->routeIs('admin.semesters.*')])>
+                    <x-icon name="calendar" /> {{ __('Semesters') }}
+                </a>
+            @elseif ($user->isSupervisor())
                 <a href="{{ route('students.index') }}" @class(['nav-link', 'active' => request()->routeIs('students.*')])>
                     <x-icon name="users" /> {{ __('Students') }}
                 </a>
-                <a href="{{ route('semesters.index') }}" @class(['nav-link', 'active' => request()->routeIs('semesters.*')])>
-                    <x-icon name="calendar" /> {{ __('Semesters') }}
-                </a>
+            @endif
+            @if ($user->isStaff())
                 <a href="{{ route('reports.index') }}" @class(['nav-link', 'active' => request()->routeIs('reports.*')])>
                     <x-icon name="chart" /> {{ __('Reports') }}
                 </a>
@@ -75,7 +81,7 @@
                 </span>
                 <span class="min-w-0 flex-1">
                     <span class="block truncate text-sm font-semibold text-zinc-900">{{ $user->name }}</span>
-                    <span class="block truncate text-xs text-zinc-500">{{ __(ucfirst($user->role)) }} · {{ $user->username }}</span>
+                    <span class="block truncate text-xs text-zinc-500">{{ __($user->roleLabel()) }} · {{ $user->username }}</span>
                 </span>
                 <x-icon name="chevron-up-down" class="h-4 w-4 shrink-0 text-zinc-500" />
             </summary>
@@ -127,9 +133,10 @@
         @php
             // Breadcrumb section for the current page.
             $section = match (true) {
-                request()->routeIs('logbooks.*') => [$user->isSupervisor() ? 'Student Logbooks' : 'My Logbook', route('logbooks.index')],
-                request()->routeIs('semesters.*') => ['Semesters', route('semesters.index')],
+                request()->routeIs('logbooks.*') => [$user->isStaff() ? 'Student Logbooks' : 'My Logbook', route('logbooks.index')],
+                request()->routeIs('admin.semesters.*') => ['Semesters', route('admin.semesters.index')],
                 request()->routeIs('reports.*') => ['Reports', route('reports.index')],
+                request()->routeIs('admin.*') => ['Users', route('admin.users.index')],
                 request()->routeIs('students.*') => ['Students', route('students.index')],
                 request()->routeIs('profile') => ['Account', route('profile')],
                 default => null,

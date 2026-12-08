@@ -1,6 +1,5 @@
 <x-layouts.app title="{{ __('Students') }}" subtitle="{{ __('Register and manage the students you supervise') }}">
     <x-slot:actions>
-        <a href="{{ route('students.import.create') }}" class="btn btn-secondary"><x-icon name="document" class="h-4 w-4" /> <span class="hidden sm:inline">{{ __('Import CSV') }}</span></a>
         <a href="{{ route('students.create') }}" class="btn btn-primary"><x-icon name="plus" class="h-4 w-4" /> <span class="hidden sm:inline">{{ __('Add student') }}</span></a>
     </x-slot:actions>
 

@@ -19,7 +19,10 @@ class User extends Authenticatable
 
     public const ROLE_SUPERVISOR = 'supervisor';
 
-    public const ROLES = [self::ROLE_STUDENT, self::ROLE_SUPERVISOR];
+    /** Ketua Program (KP): manages accounts, semesters and sees every logbook in the programme. Stored as "coordinator". */
+    public const ROLE_COORDINATOR = 'coordinator';
+
+    public const ROLES = [self::ROLE_STUDENT, self::ROLE_SUPERVISOR, self::ROLE_COORDINATOR];
 
     /**
      * The attributes that are mass assignable.
@@ -74,6 +77,32 @@ class User extends Authenticatable
     public function isSupervisor(): bool
     {
         return $this->role === self::ROLE_SUPERVISOR;
+    }
+
+    public function isCoordinator(): bool
+    {
+        return $this->role === self::ROLE_COORDINATOR;
+    }
+
+    /** Shown to people: Student, Supervisor or Ketua Program. */
+    public function roleLabel(): string
+    {
+        return self::roleName($this->role);
+    }
+
+    public static function roleName(?string $role): string
+    {
+        return match ($role) {
+            self::ROLE_COORDINATOR => 'Ketua Program',
+            self::ROLE_SUPERVISOR => 'Supervisor',
+            default => 'Student',
+        };
+    }
+
+    /** Supervisors and the KP: they read and review other people's logbooks. */
+    public function isStaff(): bool
+    {
+        return $this->isSupervisor() || $this->isCoordinator();
     }
 
     /** The supervisor a student is assigned to. */

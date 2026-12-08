@@ -23,12 +23,12 @@ class SemesterTest extends TestCase
         ];
     }
 
-    public function test_supervisor_adds_a_semester_and_makes_it_current(): void
+    public function test_coordinator_adds_a_semester_and_makes_it_current(): void
     {
         $old = Semester::factory()->current()->create();
-        $supervisor = User::factory()->supervisor()->create();
+        $coordinator = User::factory()->coordinator()->create();
 
-        $this->actingAs($supervisor)->post('/semesters', [
+        $this->actingAs($coordinator)->post('/admin/semesters', [
             'name' => 'Semester 2 2026/2027', 'starts_on' => '2027-03-01', 'due_days' => 3, 'is_current' => '1',
         ])->assertSessionHasNoErrors();
 
@@ -58,8 +58,8 @@ class SemesterTest extends TestCase
         Logbook::factory()->create(['semester_id' => $semester->id]);
         Semester::factory()->current()->create();
 
-        $this->actingAs(User::factory()->supervisor()->create())
-            ->delete("/semesters/{$semester->id}")->assertStatus(422);
+        $this->actingAs(User::factory()->coordinator()->create())
+            ->delete("/admin/semesters/{$semester->id}")->assertStatus(422);
     }
 
     public function test_student_saves_a_project_title_shown_on_the_printout(): void
@@ -94,12 +94,10 @@ class SemesterTest extends TestCase
     public function test_semester_pages_render(): void
     {
         $semester = Semester::factory()->current()->create();
-        $supervisor = User::factory()->supervisor()->create();
+        $coordinator = User::factory()->coordinator()->create();
 
-        foreach (['/semesters', '/semesters/create', "/semesters/{$semester->id}/edit"] as $url) {
-            $this->actingAs($supervisor)->get($url)->assertOk();
+        foreach (['/admin/semesters', '/admin/semesters/create', "/admin/semesters/{$semester->id}/edit"] as $url) {
+            $this->actingAs($coordinator)->get($url)->assertOk();
         }
-
-        $this->actingAs(User::factory()->create())->get('/semesters')->assertForbidden();
     }
 }

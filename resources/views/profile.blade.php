@@ -17,7 +17,7 @@
                         <h2 class="text-2xl font-bold tracking-tight">{{ $user->name }}</h2>
                         <div class="mt-2 flex flex-wrap items-center gap-2 text-sm">
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 font-medium text-brand-700 ring-1 ring-brand-600/15">
-                                <x-icon :name="$user->isStudent() ? 'academic-cap' : 'identification'" class="h-4 w-4" /> {{ ucfirst($user->role) }}
+                                <x-icon :name="$user->isStudent() ? 'academic-cap' : 'identification'" class="h-4 w-4" /> {{ $user->roleLabel() }}
                             </span>
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 font-medium text-zinc-700">
                                 <x-icon name="identification" class="h-4 w-4 text-zinc-500" /> {{ $user->username }}
@@ -79,7 +79,7 @@
                 <dl class="divide-y divide-zinc-100 px-6">
                     @foreach (array_filter([
                         [$user->isStudent() ? 'Matric no.' : 'Username', $user->username],
-                        ['Role', ucfirst($user->role)],
+                        ['Role', $user->roleLabel()],
                         $user->isStudent() ? ['Supervisor', $user->supervisor?->name ?? 'Not assigned'] : null,
                         ['Email', $user->email ?? '–'],
                         ['Member since', $user->created_at->format('j F Y')],
@@ -136,7 +136,7 @@
                             <button type="submit" class="btn btn-primary"><x-icon name="check" class="h-4 w-4" /> {{ __('Save project') }}</button>
                         </div>
                     @else
-                        <p class="px-6 py-5 text-sm text-zinc-500">{{ __('Your supervisor hasn\'t opened a semester yet.') }}</p>
+                        <p class="px-6 py-5 text-sm text-zinc-500">{{ __('Your Ketua Program hasn\'t opened a semester yet.') }}</p>
                     @endif
                 </form>
             @endif

@@ -8,7 +8,6 @@ use App\Notifications\PendingReviewDigest;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
-use Illuminate\Support\Facades\Validator;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
@@ -61,36 +60,3 @@ Artisan::command('logbook:remind {--digest : Send the supervisor summary even if
 })->purpose('Send logbook deadline reminders and supervisor summaries');
 
 Schedule::command('logbook:remind')->dailyAt('08:00');
-
-/*
- * Supervisor accounts are made by the system administrator (there is no sign-up page):
- *   php artisan logbook:supervisor dr.lee "Dr. Lee Chong Wei" --email=lee@ukm.edu.my
- * Supervisors then add their own students, one by one or from a CSV file.
- */
-Artisan::command('logbook:supervisor {username} {name} {--email=}', function (string $username, string $name) {
-    $data = ['username' => $username, 'name' => $name, 'email' => $this->option('email')];
-    $validator = Validator::make($data, [
-        'username' => ['required', 'max:50', 'regex:/^[A-Za-z0-9._-]+$/', 'unique:users'],
-        'name' => ['required', 'max:255'],
-        'email' => ['nullable', 'email', 'max:255', 'unique:users'],
-    ]);
-    if ($validator->fails()) {
-        foreach ($validator->errors()->all() as $error) {
-            $this->error($error);
-        }
-
-        return 1;
-    }
-
-    $password = $this->secret('Password (at least 8 characters)');
-    if (strlen((string) $password) < 8) {
-        $this->error('The password must be at least 8 characters.');
-
-        return 1;
-    }
-
-    User::create([...$data, 'role' => User::ROLE_SUPERVISOR, 'password' => $password]);
-    $this->info("Supervisor {$username} created.");
-
-    return 0;
-})->purpose('Create a supervisor account');

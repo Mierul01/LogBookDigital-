@@ -33,24 +33,24 @@ class DemoModeTest extends TestCase
 
         $this->get('/')->assertSee('View demo');
 
-        foreach (['student' => 'A192910', 'supervisor' => 'dr.aisyah'] as $role => $username) {
+        foreach (['student' => 'A192910', 'supervisor' => 'dr.aisyah', 'coordinator' => 'kp'] as $role => $username) {
             $this->post("/demo/{$role}")->assertRedirect(route('dashboard'));
             $this->assertAuthenticatedAs(User::where('username', $username)->first());
         }
 
-        $this->post('/demo/coordinator')->assertNotFound();
+        $this->post('/demo/admin')->assertNotFound();
     }
 
     public function test_demo_mode_blocks_account_changes_and_uploads(): void
     {
         config(['logbook.demo' => true]);
         $this->seed();
-        $supervisor = User::where('username', 'dr.aisyah')->first();
+        $coordinator = User::where('username', 'kp')->first();
         $student = User::where('username', 'A192910')->first();
 
-        $this->actingAs($supervisor)->from('/students')
-            ->delete("/students/{$student->id}")
-            ->assertRedirect('/students')->assertSessionHasErrors('demo');
+        $this->actingAs($coordinator)->from('/admin/users')
+            ->delete("/admin/users/{$student->id}")
+            ->assertRedirect('/admin/users')->assertSessionHasErrors('demo');
         $this->assertModelExists($student);
 
         $this->actingAs($student)->from('/profile')

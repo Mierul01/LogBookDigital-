@@ -31,7 +31,13 @@ class ReportTest extends TestCase
         User::factory()->supervisedBy(User::factory()->supervisor()->create())->create(['name' => 'Other Student']);
 
         $this->actingAs($this->supervisor)->get('/reports')->assertOk()
-            ->assertSee('Siti Aminah')->assertDontSee('Other Student');
+            ->assertSee('Siti Aminah')->assertDontSee('Other Student')->assertDontSee('By supervisor');
+    }
+
+    public function test_coordinator_sees_the_supervisor_summary(): void
+    {
+        $this->actingAs(User::factory()->coordinator()->create())->get('/reports')->assertOk()
+            ->assertSee('By supervisor')->assertSee('Dr. Lee')->assertSee('Siti Aminah');
     }
 
     public function test_student_progress_exports_as_csv(): void
@@ -50,6 +56,14 @@ class ReportTest extends TestCase
         $csv = $this->actingAs($this->supervisor)->get('/reports/students.csv')->streamedContent();
 
         $this->assertStringContainsString("'=HYPERLINK", $csv);
+    }
+
+    public function test_only_the_coordinator_exports_the_supervisor_summary(): void
+    {
+        $this->actingAs($this->supervisor)->get('/reports/supervisors.csv')->assertForbidden();
+
+        $csv = $this->actingAs(User::factory()->coordinator()->create())->get('/reports/supervisors.csv')->assertOk()->streamedContent();
+        $this->assertStringContainsString('Dr. Lee', $csv);
     }
 
     public function test_students_cannot_open_reports(): void

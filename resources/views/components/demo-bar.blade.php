@@ -9,7 +9,7 @@
         <div class="demo-bar-body" id="demo-bar-body">
             <span class="demo-bar-note">Sample data. View as</span>
             <nav class="demo-bar-roles" aria-label="Demo accounts">
-                @foreach (['student' => 'Student', 'supervisor' => 'Supervisor'] as $role => $label)
+                @foreach (['student' => 'Student', 'supervisor' => 'Supervisor', 'coordinator' => 'KP'] as $role => $label)
                     <form method="POST" action="{{ route('demo.enter', $role) }}" data-demo-enter="{{ $role }}">
                         @csrf
                         <button type="submit" @if ($current === $role) aria-current="true" @endif>{{ $label }}</button>

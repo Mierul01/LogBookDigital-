@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed demo accounts for local development.
      *
+     * Ketua Program: kp / password
      * Supervisor: dr.aisyah / password
      * Students:   A192910, A192911 / password
      */
@@ -23,6 +24,12 @@ class DatabaseSeeder extends Seeder
         $semester = Semester::factory()->current()->create([
             'name' => 'Semester 1 2024/2025',
             'starts_on' => now()->subWeeks(5)->startOfWeek(),
+        ]);
+
+        User::factory()->coordinator()->create([
+            'username' => 'kp',
+            'name' => 'Prof. Madya Dr. Hafiz Osman',
+            'email' => 'kp.ftsm@ukm.edu.my',
         ]);
 
         $supervisor = User::factory()->supervisor()->create([

@@ -9,18 +9,19 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 /**
- * Logbook progress numbers per student, for the Reports page and its CSV export.
+ * Logbook progress numbers per student and per supervisor, for the Reports page and its CSV exports.
  */
 class ProgressReport
 {
     public function __construct(public readonly User $viewer, public readonly ?Semester $semester) {}
 
-    /** The viewer's own students. */
-    public function students(?string $search = null): Builder
+    /** Students the viewer may report on: a supervisor's own, or (KP) everyone. */
+    public function students(?string $search = null, ?int $supervisorId = null): Builder
     {
         return User::query()
             ->where('role', User::ROLE_STUDENT)
-            ->where('supervisor_id', $this->viewer->id)
+            ->when($this->viewer->isSupervisor(), fn ($q) => $q->where('supervisor_id', $this->viewer->id))
+            ->when($this->viewer->isCoordinator() && $supervisorId, fn ($q) => $q->where('supervisor_id', $supervisorId))
             ->when($search, fn ($q) => $q->where(fn ($q) => $q
                 ->where('name', 'like', "%{$search}%")
                 ->orWhere('username', 'like', "%{$search}%")))
@@ -66,6 +67,24 @@ class ProgressReport
                 'last_entry' => $logbooks->max('entry_date'),
             ];
         })->values();
+    }
+
+    /** Per-supervisor totals (KP only). */
+    public function supervisors(): Builder
+    {
+        $semester = $this->semester;
+        $pastDue = $semester?->weeksPastDue() ?? 0;
+
+        return User::query()
+            ->where('role', User::ROLE_SUPERVISOR)
+            ->withCount([
+                'students',
+                'supervisedLogbooks as entries_count' => fn ($q) => $q->inSemester($semester),
+                'supervisedLogbooks as approved_count' => fn ($q) => $q->inSemester($semester)->where('logbooks.status', Logbook::STATUS_APPROVED),
+                'supervisedLogbooks as pending_count' => fn ($q) => $q->inSemester($semester)->where('logbooks.status', Logbook::STATUS_PENDING),
+                'supervisedLogbooks as due_logged' => fn ($q) => $q->inSemester($semester)->where('logbooks.week_no', '<=', $pastDue),
+            ])
+            ->orderBy('name');
     }
 
     public function pastDue(): int

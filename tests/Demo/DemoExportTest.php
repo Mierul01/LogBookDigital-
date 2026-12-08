@@ -31,6 +31,7 @@ class DemoExportTest extends TestCase
 
         config(['logbook.demo' => true]);
         $this->seed(DemoSeeder::class);
+        $coordinator = User::where('role', 'coordinator')->firstOrFail();
         $supervisor = User::where('username', 'dr.aisyah')->firstOrFail();
         $student = User::where('username', 'A192910')->firstOrFail();
 
@@ -44,7 +45,13 @@ class DemoExportTest extends TestCase
                 collect($ownLogbooks)->mapWithKeys(fn ($id) => ["/logbooks/{$id}" => "logbook-{$id}"])->all(),
             )],
             'supervisor' => [$supervisor, array_merge(
-                ['/dashboard' => 'dashboard', '/logbooks' => 'logbooks', '/students' => 'students', '/students/import' => 'import', '/semesters' => 'semesters', '/reports' => 'reports', '/profile' => 'profile'],
+                ['/dashboard' => 'dashboard', '/logbooks' => 'logbooks', '/students' => 'students', '/reports' => 'reports', '/profile' => 'profile'],
+                collect($allLogbooks)->mapWithKeys(fn ($id) => ["/logbooks/{$id}" => "logbook-{$id}"])->all(),
+                $students->mapWithKeys(fn ($s) => ["/logbooks/report?student={$s->id}" => "report-{$s->id}"])->all(),
+            )],
+            'coordinator' => [$coordinator, array_merge(
+                ['/dashboard' => 'dashboard', '/logbooks' => 'logbooks', '/admin/users' => 'users', '/admin/semesters' => 'semesters',
+                    '/admin/users/import' => 'import', '/reports' => 'reports', '/profile' => 'profile'],
                 collect($allLogbooks)->mapWithKeys(fn ($id) => ["/logbooks/{$id}" => "logbook-{$id}"])->all(),
                 $students->mapWithKeys(fn ($s) => ["/logbooks/report?student={$s->id}" => "report-{$s->id}"])->all(),
             )],
