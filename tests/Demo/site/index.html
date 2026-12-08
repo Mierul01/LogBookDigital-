@@ -38,49 +38,121 @@
         a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 10px; }
         .wrap { width: min(1240px, 100% - 40px); margin: 0 auto; }
 
-        /* Header */
+        /* Hero: cream page with a navy "logbook page" panel on the right */
+        .shot { border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+        .hero { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: #f7f5ef; overflow: hidden; }
+        .ribbon { display: flex; height: 5px; }
+        .ribbon span { flex: 1; }
+        .ribbon span:nth-child(1) { background: var(--red); }
+        .ribbon span:nth-child(2) { background: var(--gold); }
+        .ribbon span:nth-child(3) { background: var(--blue); }
+
         .top { position: relative; z-index: 2; }
         .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
-        .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
-        .brand img { width: 46px; height: 46px; padding: 5px; border-radius: 12px; background: #fff; object-fit: contain; }
+        .brand { display: flex; align-items: center; gap: 12px; color: var(--navy); text-decoration: none; }
+        .brand img { width: 48px; height: 48px; padding: 5px; border: 1px solid #e6e1d3; border-radius: 12px; background: #fff; object-fit: contain; }
         .brand strong { display: block; font-size: 17px; line-height: 1.2; }
-        .brand strong span { color: var(--gold); }
-        .brand small { display: block; color: #c9d6ea; font-size: 13px; }
-        .top-note { color: #c9d6ea; font-size: 13px; text-align: right; }
+        .brand strong span { color: var(--gold-dark); }
+        .brand small { display: block; color: var(--muted); font-size: 13px; }
+        .top-note { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+        .top-note b { color: var(--navy); font-weight: 600; }
 
-        /* Hero: dark navy band so the headline stands out */
-        .hero { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--navy); color: #fff; }
-        .hero-body { flex: 1; }
-        .hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(900px 500px at 85% 20%, rgba(29, 79, 156, 0.55), transparent 70%); }
-        .hero-body { position: relative; z-index: 1; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; padding: 36px 0 64px; }
-        h1 { margin: 0; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.025em; }
-        h1 em { font-style: normal; color: var(--gold); }
-        .lead { margin: 18px 0 0; max-width: 32em; color: #d5e0f0; font-size: 18px; }
-        .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        .hero-body { position: relative; z-index: 1; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 20px 0 48px; }
+        h1 { margin: 0; color: var(--navy); font-size: clamp(34px, 3.9vw, 54px); line-height: 1.06; letter-spacing: -0.03em; }
+        h1 .sign { position: relative; display: inline-block; white-space: nowrap; }
+        h1 .sign svg { position: absolute; left: -4%; bottom: -0.22em; width: 108%; height: 0.42em; overflow: visible; }
+        h1 .sign path { fill: none; stroke: var(--gold); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+        .lead { margin: 22px 0 0; max-width: 31em; color: #44474f; font-size: 18px; }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
         .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 26px;
-            border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; transition: background-color 0.15s, border-color 0.15s;
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px;
+            border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; transition: background-color 0.15s, border-color 0.15s, color 0.15s;
         }
-        .btn-main { background: var(--gold); color: #1c1503; }
-        .btn-main:hover { background: var(--gold-dark); }
-        .btn-line { border: 1.5px solid rgba(255, 255, 255, 0.45); color: #fff; }
-        .btn-line:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+        .btn-main { background: var(--navy); color: #fff; box-shadow: 0 14px 28px -14px rgba(15, 44, 92, 0.7); }
+        .btn-main:hover { background: var(--blue); }
+        .btn-main svg { color: var(--gold); }
+        .btn-line { border: 1.5px solid #cfd6e2; color: var(--navy); background: #fff; }
+        .btn-line:hover { border-color: var(--navy); }
         .btn svg { width: 18px; height: 18px; }
-        .hero-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 26px 0 0; padding: 0; list-style: none; color: #c9d6ea; font-size: 14px; }
-        .hero-facts li { display: flex; align-items: center; gap: 8px; }
-        .hero-facts li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
 
-        .shot { border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.55); }
-        .hero-shot { position: relative; }
-        .hero-shot .shot { transform: perspective(1600px) rotateY(-6deg); transform-origin: left center; }
-        .stamp {
-            position: absolute; left: -22px; bottom: 34px; display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px;
-            border-radius: 12px; background: #fff; color: var(--ink); box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.5); font-size: 13px; line-height: 1.35;
+        .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; margin: 34px 0 0; padding: 0; list-style: none; }
+        .facts li { padding: 0 22px; border-left: 1px solid #e0dccf; }
+        .facts li:first-child { padding-left: 0; border-left: 0; }
+        .facts b { display: block; color: var(--navy); font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; }
+        .facts span { display: block; color: var(--muted); font-size: 13px; }
+
+        /* The panel looks like a ruled logbook page: faint lines and a red margin */
+        .page-panel {
+            position: relative; display: grid; place-items: center; padding: 76px 36px 76px 64px;
+            border-radius: 28px; background-color: var(--navy);
+            background-image: linear-gradient(90deg, transparent 38px, rgba(200, 16, 46, 0.55) 38px, rgba(200, 16, 46, 0.55) 40px, transparent 40px),
+                repeating-linear-gradient(180deg, transparent 0 31px, rgba(255, 255, 255, 0.07) 31px 32px);
         }
-        .stamp i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #dcf3ea; color: var(--green); }
-        .stamp i svg { width: 18px; height: 18px; }
-        .stamp b { display: block; font-size: 14px; }
-        .stamp span { color: var(--muted); }
+        .page-panel .shot { width: 100%; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 34px 60px -26px rgba(0, 0, 0, 0.7); transform: rotate(-1.5deg); }
+        .chip {
+            position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 14px;
+            background: #fff; color: var(--ink); box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.55); font-size: 13px; line-height: 1.35;
+        }
+        .chip i { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; }
+        .chip i svg { width: 18px; height: 18px; }
+        .chip b { display: block; font-size: 14px; }
+        .chip span span { color: var(--muted); }
+        .chip-ok { top: 22px; left: -26px; }
+        .chip-ok i { background: #dcf3ea; color: var(--green); }
+        .chip-sign { right: -18px; bottom: 26px; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 16px; }
+        .chip-sign svg { width: 150px; height: 40px; }
+        .chip-sign svg path { fill: none; stroke: var(--navy); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .chip-sign small { padding-top: 4px; border-top: 1px dashed #cfd6e2; color: var(--muted); font-size: 12px; }
+        .weeks { position: absolute; top: 24px; right: 24px; display: grid; grid-template-columns: repeat(7, 14px); gap: 4px; padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); }
+        .weeks span { width: 14px; height: 14px; border-radius: 4px; background: rgba(255, 255, 255, 0.18); }
+        .weeks .ok { background: #22c38e; }
+        .weeks .wait { background: var(--gold); }
+        .weeks .fix { background: #f97316; }
+        .weeks .now { background: transparent; box-shadow: inset 0 0 0 1.5px var(--gold); }
+
+        @media (max-width: 1020px) {
+            .hero-body { grid-template-columns: 1fr; gap: 40px; }
+            .page-panel { padding: 64px 20px 72px 52px; }
+            .chip-ok { left: 10px; top: 10px; }
+            .chip-sign { right: 10px; bottom: 10px; }
+        }
+        @media (max-width: 640px) {
+            .top-note { display: none; }
+            .hero-body { padding: 8px 0 32px; }
+            .lead { font-size: 16px; }
+            .btn { flex: 1 1 auto; }
+            .facts li { padding: 0 12px; }
+            .facts b { font-size: 21px; }
+            .page-panel { padding: 64px 14px 70px 46px; border-radius: 20px; }
+            .weeks { display: none; }
+            .chip-sign svg { width: 110px; height: 30px; }
+        }
+
+        .hero-foot { position: relative; z-index: 1; border-top: 1px solid #e6e1d3; background: rgba(255, 255, 255, 0.6); }
+        .hero-foot ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 auto; padding: 0; list-style: none; }
+        .hero-foot li { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-left: 1px solid #e6e1d3; }
+        .hero-foot li:first-child { padding-left: 0; border-left: 0; }
+        .hero-foot i { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; color: #fff; }
+        .hero-foot i svg { width: 19px; height: 19px; }
+        .hero-foot b { display: block; color: var(--navy); font-size: 15px; line-height: 1.25; }
+        .hero-foot span { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+        @media (max-width: 820px) {
+            .hero-foot ul { grid-template-columns: 1fr; }
+            .hero-foot li { padding: 12px 0; border-left: 0; border-top: 1px solid #e6e1d3; }
+            .hero-foot li:first-child { border-top: 0; }
+        }
+
+        @media (min-width: 1600px) and (min-height: 820px) {
+            .hero .wrap { width: min(1440px, 100% - 80px); }
+            h1 { font-size: 64px; }
+            .lead { font-size: 20px; }
+            .btn { min-height: 56px; padding: 0 32px; font-size: 17px; }
+            .facts b { font-size: 30px; }
+            .page-panel { padding: 88px 44px 88px 72px; }
+        }
+        @media (max-height: 760px) and (min-width: 1021px) {
+            .hero-foot { display: none; }
+        }
 
         /* Sections */
         section { padding: 56px 0 0; }
@@ -147,9 +219,7 @@
         }
 
         @media (max-width: 1020px) {
-            .hero-body, .flow { grid-template-columns: 1fr; }
-            .hero-shot .shot { transform: none; }
-            .stamp { left: 12px; bottom: 12px; }
+            .flow { grid-template-columns: 1fr; }
             .roles { grid-template-columns: 1fr; }
             .role-shot { height: 220px; }
             .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -159,10 +229,6 @@
             .feature:nth-child(2n+1) { border-left: 0; }
         }
         @media (max-width: 640px) {
-            .top-note { display: none; }
-            .hero-body { padding: 20px 0 44px; gap: 32px; }
-            .lead { font-size: 16px; }
-            .btn { flex: 1 1 auto; }
             section { padding-top: 40px; }
             .flow { padding: 16px; }
             .features { grid-template-columns: 1fr; }
@@ -173,47 +239,63 @@
 </head>
 <body>
     <div class="hero">
+        <div class="ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
 
         <header class="top">
             <div class="wrap">
                 <a class="brand" href="index.html">
-                    <img src="images/ukm-crest.png" alt="Universiti Kebangsaan Malaysia crest" width="46" height="46">
+                    <img src="images/ukm-crest.png" alt="Universiti Kebangsaan Malaysia crest" width="48" height="48">
                     <span>
                         <strong>Digital LogBook<span>+</span></strong>
                         <small>Universiti Kebangsaan Malaysia</small>
                     </span>
                 </a>
-                <span class="top-note">Final Year Project</span>
+                <span class="top-note">Final Year Project <b>Semester 1 2026/2027</b></span>
             </div>
         </header>
 
         <div class="wrap hero-body">
             <div data-in>
-                <h1>Every FYP week, written, signed and <em>approved</em> in one place.</h1>
+                <h1>Every FYP week, written, <span class="sign">signed<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14c30-9 62-11 96-7s68 6 98-4"/></svg></span> and approved in one place.</h1>
                 <p class="lead">Students fill in the weekly logbook and sign it. Supervisors approve and sign, or send it back with a comment. The FYP coordinator sees every student's progress.</p>
                 <div class="actions">
                     <a class="btn btn-main" href="student/dashboard.html">
                         View demo
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                     </a>
                     <a class="btn btn-line" href="login.html">Log in</a>
                 </div>
-                <ul class="hero-facts">
-                    <li>Student, supervisor and coordinator accounts</li>
-                    <li>14 weeks per semester</li>
-                    <li>Sample data, nothing is saved</li>
+                <ul class="facts">
+                    <li><b>14</b><span>weeks a semester</span></li>
+                    <li><b>2</b><span>signatures an entry</span></li>
+                    <li><b>3</b><span>accounts</span></li>
                 </ul>
             </div>
 
-            <div class="hero-shot" data-in style="--d: 0.1s">
+            <div class="page-panel" data-in style="--d: 0.1s">
+                <div class="weeks" aria-hidden="true">
+                    <span class="ok"></span><span class="ok"></span><span class="wait"></span><span class="ok"></span><span class="fix"></span><span class="now"></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
                 <div class="shot">
                     <img src="shots/entry.png" alt="A week 4 logbook entry, approved and signed by the student and the supervisor" width="1440" height="900">
                 </div>
-                <div class="stamp">
-                    <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>
-                    <span><b>Week 4 approved</b><span>Signed by Dr. Aisyah Rahman</span></span>
+                <div class="chip chip-ok">
+                    <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>
+                    <span><b>Week 4 approved</b><span>28 Nov 2026, 9:40 am</span></span>
+                </div>
+                <div class="chip chip-sign">
+                    <svg viewBox="0 0 150 40" aria-hidden="true"><path d="M4 30c6-14 10-22 13-20s-3 20 2 19 8-24 12-22-1 21 4 20 7-16 11-15 1 13 6 12 6-10 10-9 2 8 7 7 8-6 12-5M60 34c25-3 55-4 86-3"/></svg>
+                    <small>Signed by Dr. Aisyah Rahman</small>
                 </div>
             </div>
+        </div>
+        <div class="hero-foot">
+            <ul class="wrap">
+                <li><i style="background: var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></i><div><b>Student</b><span>Writes and signs the logbook each week</span></div></li>
+                <li><i style="background: var(--gold); color: #1c1503"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></i><div><b>Supervisor</b><span>Approves and signs, or sends it back</span></div></li>
+                <li><i style="background: var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></i><div><b>FYP coordinator</b><span>Follows every student in the faculty</span></div></li>
+            </ul>
         </div>
     </div>
 
